@@ -1,14 +1,714 @@
 <!DOCTYPE html>
-<html lang="">
-  <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.jpg" type="image/jpeg">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>烂蜻蜓的博客</title>
-    <script type="module" crossorigin src="/assets/index-Bz6sqzo3.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CMiJvI_V.css">
-  </head>
-  <body>
-    <div id="app"></div>
-  </body>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>民间山野怪谈 · 潘海根 阴阳录异志</title>
+<style>
+:root{
+  --ink:#0d0b0a;
+  --ink2:#15110f;
+  --paper:#e9e0d2;
+  --paper-dim:#b8ad9b;
+  --blood:#9b2d1f;
+  --blood-bright:#c8412a;
+  --gold:#c9a227;
+  --gold-dim:#8a6f1e;
+  --ghost:#7fae8e;
+  --mist:#4a5a55;
+  --line:rgba(201,162,39,.22);
+  --card:rgba(28,22,19,.72);
+  --card-strong:rgba(38,30,26,.92);
+  --shadow:0 18px 50px rgba(0,0,0,.55);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+  background:var(--ink);
+  color:var(--paper);
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* 背景雾气 */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(900px 600px at 12% 8%, rgba(155,45,31,.16), transparent 60%),
+    radial-gradient(800px 700px at 88% 18%, rgba(127,174,142,.10), transparent 60%),
+    radial-gradient(1000px 800px at 50% 110%, rgba(201,162,39,.10), transparent 60%),
+    linear-gradient(180deg,#0d0b0a,#100c0a 40%,#0b0908);
+}
+/* 纸纹噪点 */
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,transparent 0 2px,rgba(255,255,255,.4) 2px 3px);
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* 顶部导航 */
+header.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(13,11,10,.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:2px;white-space:nowrap}
+.brand .seal{
+  width:38px;height:38px;border-radius:7px;
+  background:linear-gradient(145deg,var(--blood),#5d160d);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:#f3e6c8;
+  box-shadow:0 0 0 1px rgba(201,162,39,.4),0 4px 14px rgba(155,45,31,.4);
+}
+.brand .zh{font-size:18px;color:var(--gold)}
+.brand .en{font-size:10px;letter-spacing:3px;color:var(--paper-dim);font-family:"Courier New",monospace}
+.nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav-link{
+  padding:8px 13px;border-radius:8px;cursor:pointer;font-size:14px;
+  color:var(--paper-dim);transition:.2s ease;border:1px solid transparent;white-space:nowrap;
+}
+.nav-link:hover{color:var(--gold);background:rgba(201,162,39,.08)}
+.nav-link.active{color:var(--gold);background:rgba(201,162,39,.12);border-color:var(--line)}
+
+/* 搜索 */
+.search-wrap{position:relative}
+#searchInput{
+  width:190px;padding:9px 14px;border-radius:20px;border:1px solid var(--line);
+  background:rgba(0,0,0,.35);color:var(--paper);font-family:inherit;font-size:13px;transition:.2s;
+}
+#searchInput:focus{outline:none;border-color:var(--gold);width:230px;background:rgba(0,0,0,.55)}
+#searchInput::placeholder{color:var(--paper-dim)}
+.search-results{
+  position:absolute;top:46px;right:0;width:330px;max-height:420px;overflow:auto;
+  background:var(--card-strong);border:1px solid var(--line);border-radius:12px;
+  box-shadow:var(--shadow);padding:6px;display:none;z-index:60;
+}
+.search-results.show{display:block;animation:fadeIn .18s ease}
+.search-item{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:9px;cursor:pointer;transition:.15s}
+.search-item:hover{background:rgba(201,162,39,.1)}
+.search-item-emoji{font-size:22px;width:30px;text-align:center}
+.search-item-info{flex:1;min-width:0}
+.search-item-name{font-size:14px;color:var(--paper)}
+.search-item-tag{font-size:11px;color:var(--paper-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-item-type{font-size:11px;color:var(--gold);border:1px solid var(--line);padding:2px 7px;border-radius:10px;white-space:nowrap}
+
+/* Hero */
+.hero{position:relative;padding:74px 0 54px;text-align:center;overflow:hidden}
+.hero .mist-deco{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(420px 220px at 50% 0%,rgba(127,174,142,.14),transparent 70%)}
+.hero-eyebrow{font-size:12px;letter-spacing:6px;color:var(--ghost);text-transform:uppercase;font-family:"Courier New",monospace}
+.hero-title{
+  font-size:clamp(40px,8vw,82px);font-weight:700;letter-spacing:8px;margin:14px 0 6px;
+  background:linear-gradient(180deg,#f0d79a,var(--gold) 55%,#7a5f17);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 4px 30px rgba(201,162,39,.25);
+}
+.hero-sub{font-size:15px;color:var(--paper-dim);max-width:680px;margin:0 auto;letter-spacing:1px}
+.hero-sub b{color:var(--blood-bright);font-weight:600}
+.hero-seal{
+  display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:7px 17px;border-radius:30px;
+  border:1px solid var(--line);background:rgba(155,45,31,.12);color:var(--gold);font-size:13px;letter-spacing:2px;
+}
+.hero-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-stat{
+  min-width:128px;padding:18px 22px;border-radius:14px;background:var(--card);
+  border:1px solid var(--line);backdrop-filter:blur(8px);box-shadow:var(--shadow);
+}
+.hero-stat-num{font-size:32px;font-weight:700;color:var(--blood-bright);font-family:"Courier New",monospace}
+.hero-stat-label{font-size:13px;color:var(--paper-dim);letter-spacing:1px;margin-top:4px}
+
+/* 区块 */
+.section{padding:46px 0;scroll-margin-top:74px}
+.section-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.section-head .idx{font-family:"Courier New",monospace;font-size:14px;color:var(--blood-bright);border:1px solid var(--blood);border-radius:6px;padding:2px 8px}
+.section-title{font-size:28px;font-weight:700;letter-spacing:4px;color:var(--paper)}
+.section-title .accent{color:var(--gold)}
+.section-desc{font-size:13px;color:var(--paper-dim);margin-left:auto;max-width:360px;text-align:right}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:6px 0 0}
+
+/* 标签页 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tab{
+  padding:8px 15px;border-radius:20px;cursor:pointer;font-size:13px;transition:.2s ease;
+  color:var(--paper-dim);background:rgba(0,0,0,.28);border:1px solid var(--line);
+  display:flex;align-items:center;gap:7px;
+}
+.tab:hover{color:var(--gold);border-color:var(--gold-dim)}
+.tab.active{background:linear-gradient(145deg,rgba(155,45,31,.25),rgba(201,162,39,.12));color:var(--gold);border-color:var(--gold-dim)}
+.tab-count{font-size:11px;background:rgba(0,0,0,.4);border-radius:10px;padding:1px 7px;color:var(--ghost);font-family:"Courier New",monospace}
+
+/* 卡片网格 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.card{
+  position:relative;padding:18px;border-radius:14px;cursor:pointer;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);backdrop-filter:blur(8px);
+  box-shadow:var(--shadow);transition:.22s ease;
+}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--blood),var(--gold-dim));opacity:.5;transition:.22s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold-dim);box-shadow:0 22px 55px rgba(0,0,0,.6),0 0 0 1px rgba(201,162,39,.25)}
+.card:hover::before{opacity:1;width:4px}
+.card-header{display:flex;gap:13px;align-items:center;margin-bottom:11px}
+.card-emoji{
+  width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:25px;background:radial-gradient(circle at 30% 25%,rgba(155,45,31,.35),rgba(0,0,0,.4));
+  border:1px solid var(--line);flex-shrink:0;
+}
+.card-title-area{min-width:0}
+.card-name{font-size:17px;font-weight:700;color:var(--paper);letter-spacing:1px}
+.card-aka{font-size:12px;color:var(--ghost);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-desc{font-size:13px;color:var(--paper-dim);line-height:1.65}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.card-tag{font-size:11px;color:var(--gold);background:rgba(201,162,39,.08);border:1px solid var(--line);padding:2px 9px;border-radius:11px}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--blood),var(--gold-dim),transparent)}
+.timeline-item{position:relative;padding:0 0 20px 8px}
+.timeline-item::before{content:"";position:absolute;left:-26px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:2px solid var(--gold);box-shadow:0 0 10px rgba(201,162,39,.5)}
+.timeline-num{font-family:"Courier New",monospace;font-size:12px;color:var(--blood-bright);letter-spacing:1px}
+.timeline-title{font-size:16px;color:var(--paper);font-weight:600;margin:1px 0 3px}
+.timeline-brief{font-size:13px;color:var(--paper-dim)}
+
+/* 弹窗 */
+.modal-overlay{
+  position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  background:rgba(5,4,3,.78);backdrop-filter:blur(6px);padding:20px;
+}
+.modal-overlay.show{display:flex;animation:fadeIn .2s ease}
+.modal{
+  position:relative;width:min(620px,100%);max-height:88vh;overflow:auto;
+  background:linear-gradient(180deg,var(--card-strong),rgba(20,15,13,.96));
+  border:1px solid var(--gold-dim);border-radius:18px;padding:30px;
+  box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(201,162,39,.18);
+  animation:popIn .28s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-close{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--paper);font-size:16px;cursor:pointer;transition:.2s}
+.modal-close:hover{background:var(--blood);border-color:var(--blood);color:#fff;transform:rotate(90deg)}
+.modal-emoji{font-size:52px;text-align:center;filter:drop-shadow(0 0 16px rgba(201,162,39,.35))}
+.modal-name{font-size:27px;font-weight:700;text-align:center;letter-spacing:3px;color:var(--paper);margin-top:6px}
+.modal-aka{text-align:center;color:var(--ghost);font-size:14px;letter-spacing:1px;margin-bottom:6px}
+.modal-attr{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:20px 0;padding:18px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line)}
+.modal-attr-item{text-align:center}
+.modal-attr-val{font-size:15px;color:var(--gold);font-weight:600}
+.modal-attr-label{font-size:11px;color:var(--paper-dim);margin-top:3px;letter-spacing:1px}
+.modal-section{margin:16px 0}
+.modal-section-title{font-size:14px;color:var(--blood-bright);letter-spacing:2px;margin-bottom:8px;font-weight:600;display:flex;align-items:center;gap:8px}
+.modal-section-title::before{content:"";width:14px;height:2px;background:var(--blood)}
+.modal-section-text{font-size:14.5px;color:var(--paper);line-height:1.85;text-align:justify}
+.modal .card-tags{justify-content:center;margin-top:6px}
+
+/* 回到顶部 */
+.back-top{
+  position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,var(--blood),#5d160d);color:#f3e6c8;font-size:20px;
+  border:1px solid rgba(201,162,39,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(155,45,31,.5);opacity:0;transform:translateY(20px);pointer-events:none;transition:.3s ease;z-index:40;
+}
+.back-top.visible{opacity:1;transform:none;pointer-events:auto}
+.back-top:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(155,45,31,.6)}
+
+footer{padding:40px 0;text-align:center;border-top:1px solid var(--line);margin-top:30px;color:var(--paper-dim);font-size:12.5px;letter-spacing:1px}
+footer .gold{color:var(--gold)}
+
+@media(max-width:760px){
+  /* === 导航栏 === */
+  .nav-inner{height:56px;gap:10px}
+  .brand .zh{font-size:15px;letter-spacing:1px}
+  .brand .en{font-size:8px;letter-spacing:1.5px}
+  .brand .seal{width:30px;height:30px;font-size:16px;border-radius:5px}
+  .nav-links{display:none}
+  .search-wrap{margin-left:auto}
+  #searchInput{width:130px;padding:7px 10px;font-size:12px}
+  #searchInput:focus{width:150px}
+  .search-results{width:calc(100vw - 44px);right:-8px;max-height:320px}
+  .search-item{padding:7px 8px;gap:8px}
+  .search-item-emoji{font-size:18px;width:24px}
+  .search-item-name{font-size:13px}
+  .search-item-tag{font-size:10px}
+  .search-item-type{font-size:10px;padding:2px 6px}
+
+  /* === Hero === */
+  .hero{padding:42px 0 34px}
+  .hero-eyebrow{font-size:10px;letter-spacing:3px}
+  .hero-title{font-size:clamp(32px,10vw,52px);letter-spacing:4px}
+  .hero-sub{font-size:13px;letter-spacing:0;padding:0 8px;max-width:100%}
+  .hero-seal{font-size:12px;padding:6px 12px;gap:6px;letter-spacing:1px}
+  .hero-stats{flex-wrap:wrap;gap:8px;margin-top:22px}
+  .hero-stat{min-width:80px;padding:12px 10px;border-radius:10px}
+  .hero-stat-num{font-size:24px}
+  .hero-stat-label{font-size:11px;margin-top:2px}
+
+  /* === 区块通用 === */
+  .section{padding:32px 0;scroll-margin-top:56px}
+  .section-head{gap:10px;margin-bottom:18px}
+  .section-head .idx{font-size:12px;padding:1px 6px}
+  .section-title{font-size:22px;letter-spacing:2px}
+  .section-desc{display:none}
+  .wrap{padding:0 14px}
+
+  /* === 标签页 === */
+  .tabs{gap:6px;margin-bottom:16px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:6px 11px;font-size:12px;border-radius:16px;white-space:nowrap;flex-shrink:0}
+  .tab-count{font-size:10px;padding:1px 5px}
+
+  /* === 卡片网格 === */
+  .grid{grid-template-columns:1fr;gap:12px}
+  .card{padding:14px;border-radius:11px}
+  .card::before{width:2px}
+  .card-header{gap:10px;margin-bottom:8px}
+  .card-emoji{width:38px;height:38px;font-size:20px;border-radius:9px}
+  .card-name{font-size:15px}
+  .card-aka{font-size:11px}
+  .card-desc{font-size:12px;line-height:1.55}
+  .card-tags{gap:4px;margin-top:8px}
+  .card-tag{font-size:10px;padding:2px 7px;border-radius:9px}
+
+  /* === 时间线 === */
+  .timeline{padding-left:22px}
+  .timeline::before{left:6px;top:4px;bottom:4px}
+  .timeline-item{padding:0 0 16px 4px}
+  .timeline-item::before{left:-20px;top:4px;width:10px;height:10px}
+  .timeline-num{font-size:10px}
+  .timeline-title{font-size:14px}
+  .timeline-brief{font-size:12px}
+
+  /* === 弹窗 === */
+  .modal-overlay{padding:0;align-items:flex-end}
+  .modal{padding:20px 16px;border-radius:16px 16px 0 0;width:100%;max-height:92vh}
+  .modal-close{top:10px;right:10px;width:28px;height:28px;font-size:14px}
+  .modal-emoji{font-size:40px}
+  .modal-name{font-size:22px;letter-spacing:2px}
+  .modal-aka{font-size:12px}
+  .modal-attr{gap:8px;padding:12px;margin:14px 0}
+  .modal-attr-val{font-size:13px}
+  .modal-attr-label{font-size:10px}
+  .modal-section{margin:12px 0}
+  .modal-section-title{font-size:13px;gap:6px}
+  .modal-section-title::before{width:10px;height:1.5px}
+  .modal-section-text{font-size:13px;line-height:1.7}
+
+  /* === 底部 === */
+  footer{padding:28px 0;margin-top:20px;font-size:11px}
+  footer p{line-height:1.8}
+
+  /* === 回到顶部 === */
+  .back-top{right:14px;bottom:14px;width:38px;height:38px;font-size:16px}
+}
+
+@media(max-width:480px){
+  .brand .zh{font-size:13px;letter-spacing:0}
+  .brand .en{display:none}
+  #searchInput{width:105px;font-size:11px}
+  #searchInput:focus{width:120px}
+  .hero{padding:30px 0 24px}
+  .hero-eyebrow{font-size:9px;letter-spacing:2px}
+  .hero-title{font-size:clamp(26px,11vw,38px);letter-spacing:2px;margin:8px 0 4px}
+  .hero-sub{font-size:12px}
+  .hero-seal{font-size:11px;padding:5px 10px}
+  .hero-stats{gap:6px;margin-top:16px}
+  .hero-stat{min-width:70px;padding:10px 8px;border-radius:8px}
+  .hero-stat-num{font-size:20px}
+  .hero-stat-label{font-size:10px}
+  .section{padding:24px 0}
+  .section-title{font-size:19px}
+  .card{padding:12px;border-radius:10px}
+  .card-name{font-size:14px}
+  .card-desc{font-size:11px}
+  .modal{padding:16px 12px}
+  .modal-emoji{font-size:34px}
+  .modal-name{font-size:20px}
+  .modal-attr{gap:6px;padding:10px}
+  .modal-section-text{font-size:12.5px}
+  footer{font-size:10px;padding:22px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">
+      <div class="seal">诡</div>
+      <div>
+        <div class="zh">民间山野怪谈</div>
+        <div class="en">PAN HAIGEN · YINYANG LU</div>
+      </div>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <div class="nav-link active" data-scroll="secChars">人物图鉴</div>
+      <div class="nav-link" data-scroll="secWeapons">法器谱</div>
+      <div class="nav-link" data-scroll="secSkills">道术招式</div>
+      <div class="nav-link" data-scroll="secScenes">秘境场景</div>
+      <div class="nav-link" data-scroll="secChapters">回目长卷</div>
+    </nav>
+    <div class="search-wrap" id="searchWrap">
+      <input id="searchInput" placeholder="搜人物/法器/招式/场景… (Ctrl+K)">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="mist-deco"></div>
+  <div class="wrap">
+    <div class="hero-eyebrow">民间风水怪谈 · 阴阳录异志</div>
+    <h1 class="hero-title">民间山野怪谈</h1>
+    <p class="hero-sub">行一生江湖，讲一段民间鬼事。我是阴阳先生，游走于阴阳两界——
+      帮人<b>起坟下葬</b>、<b>点选宅邸</b>、<b>断生死</b>、<b>道天机</b>、<b>除邪煞</b>、<b>过阴曹</b>、救人度命。
+      此录汇辑潘海根先生笔下之人物、法器、道术与秘境，供同道观览。</p>
+    <div class="hero-seal">📜 全本八百六十九回 · 潘海根 著</div>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+</section>
+
+<!-- 人物 -->
+<section class="section" id="secChars">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx">壹</span>
+      <h2 class="section-title">人物<span class="accent">图鉴</span></h2>
+      <p class="section-desc">阴阳先生、阴司鬼神、山野邪祟与凡间苦主，皆录于此。</p>
+    </div>
+    <div class="divider"></div>
+    <div class="tabs" id="charTabs"></div>
+    <div class="grid" id="charGrid"></div>
+  </div>
+</section>
+
+<!-- 法器 -->
+<section class="section" id="secWeapons">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx">贰</span>
+      <h2 class="section-title">法器<span class="accent">谱录</span></h2>
+      <p class="section-desc">桃木为锋，朱砂为血，罗盘定乾坤，铜铃惊幽冥。</p>
+    </div>
+    <div class="divider"></div>
+    <div class="tabs" id="weaponTabs"></div>
+    <div class="grid" id="weaponGrid"></div>
+  </div>
+</section>
+
+<!-- 招式 -->
+<section class="section" id="secSkills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx">叁</span>
+      <h2 class="section-title">道术<span class="accent">招式</span></h2>
+      <p class="section-desc">过阴、镇煞、画符、锁魂——一身本事皆在阴阳之间。</p>
+    </div>
+    <div class="divider"></div>
+    <div class="tabs" id="skillTabs"></div>
+    <div class="grid" id="skillGrid"></div>
+  </div>
+</section>
+
+<!-- 场景 -->
+<section class="section" id="secScenes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx">肆</span>
+      <h2 class="section-title">秘境<span class="accent">场景</span></h2>
+      <p class="section-desc">从陈家镇到阴间地府，一程一程皆是怪谈。</p>
+    </div>
+    <div class="divider"></div>
+    <div class="grid" id="sceneGrid"></div>
+  </div>
+</section>
+
+<!-- 回目 -->
+<section class="section" id="secChapters">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx">伍</span>
+      <h2 class="section-title">回目<span class="accent">长卷</span></h2>
+      <p class="section-desc">八六九回之脉络，自陈家烂脚瘸起，至阴阳事了终。</p>
+    </div>
+    <div class="divider"></div>
+    <div class="timeline" id="timelineWrap"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><span class="gold">民间山野怪谈</span> · 潘海根 著 · 本页为民间文化资料整理，仅供研读欣赏</p>
+    <p style="margin-top:6px;opacity:.7">阴阳有界 · 山野有灵 · 怪谈有凭</p>
+    <p style="margin-top:10px;opacity:.55;font-size:11.5px;line-height:1.7">本页所有人物、法器、道术、场景与回目，均围绕潘海根先生所著《民间山野怪谈》（又名《民间风水怪谈》）一书整理归档。该书以第一人称阴阳先生陈二狗的游历为线，串起民间风水、山野精怪、阴司过阴与湘西巫蛊等题材；书中世界本就取材于中华民间阴阳风水与山野传说，凡城隍、土地、钟馗、五大家仙、太岁等，皆为小说世界中的角色与法度，供研读欣赏，不作定论。</p>
+  </div>
+</footer>
+
+<div class="back-top" id="backTop">↑</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+const data={characters:[
+{id:'c1',name:'陈二狗',aka:'阴阳先生·本作叙述者',type:'阴阳先生',emoji:'🧙',attrs:{身份:'陈家镇阴阳先生',师从:'陈国栋(祖父)',看家本事:'过阴·镇煞·画符',特征:'承衣钵走南闯北'},desc:'本书第一人称叙述者。祖上陈家镇是大户，至祖父陈国栋那辈败落。二狗自幼随烂脚瘸爷爷学阴阳之术，能起坟下葬、点选宅邸、断生死、道天机、除邪煞、过阴曹、救人度命。成年后走南闯北，遍访中国民间山野灵怪之事，以阴阳之术一一应对。',tags:['主角','阴阳先生','陈家镇','过阴','镇煞']},
+{id:'c2',name:'陈国栋',aka:'烂脚瘸·老风水先生',type:'阴阳先生',emoji:'🦯',attrs:{身份:'陈二狗之祖父',绰号:'烂脚瘸',本事:'风水堪舆·镇煞除邪',渊源:'陈家衣钵传人'},desc:'二狗的祖父，十里八乡有名的风水先生，因是残疾拐子被人暗称烂脚瘸，却无人敢当面叫。一身阴阳本事尽传于二狗，是二狗踏入此道的引路人。书中开篇即以陈家烂脚瘸为章名，足见其地位。',tags:['爷爷','烂脚瘸','风水先生','陈家镇']},
+{id:'c3',name:'红姐',aka:'玄堂当家·同行前辈',type:'阴阳先生',emoji:'🔴',attrs:{身份:'玄堂老板娘',营生:'经营法器香火',立场:'亦正亦友',与主角:'时有相助'},desc:'经营玄堂的女子，专做阴阳法器、香火符纸的买卖，是二狗在行当里的重要人脉。为人精明爽利，于二狗多有照拂，也常从旁点破江湖门道。',tags:['玄堂','老板娘','法器店','同行']},
+{id:'c4',name:'杨晴',aka:'苦主·后成眷属',type:'凡间苦主',emoji:'🌸',attrs:{身份:'书中女主角',来历:'寻常人家女子',剧情:'数度遭邪祟缠身',归宿:'与二狗命运相系'},desc:'书中女主角，起初为遭邪祟缠身的苦主，得二狗相救。二人几经生死患难，情愫渐生，是二狗行走阴阳路上最深的牵挂。',tags:['女主','苦主','杨晴','眷属']},
+{id:'c5',name:'马瞎子',aka:'老江湖·阴阳同行',type:'阴阳先生',emoji:'👁️',attrs:{身份:'走方阴阳先生',特征:'眼疾',本事:'相术·观煞',与主角:'前辈点拨'},desc:'一位眼有残疾的走方先生，江湖阅历极深，于风水相术、观煞断事颇有见地。常在三岔路口般的关键处点醒二狗，是书中重要的师父型配角。',tags:['马瞎子','走方先生','前辈','相术']},
+{id:'c6',name:'老朱',aka:'搭档·粗中有细',type:'阴阳先生',emoji:'🧔',attrs:{身份:'二狗搭档',性格:'直爽义气',本事:'臂力·胆气',作用:'打下手镇场'},desc:'二狗时常搭手的兄弟，性子直、胆子大，虽不精阴阳术数，却能在挖坟、镇尸、搬物等粗活上顶上大用，是出生入死的好搭档。',tags:['搭档','老朱','义气','粗活']},
+{id:'c7',name:'王麻子',aka:'村中无赖·常惹事端',type:'凡间苦主',emoji:'🤡',attrs:{身份:'乡里地痞',特征:'脸有麻点',立场:'多半添乱',作用:'引出门道'},desc:'乡里出了名的无赖地痞，贪财好事，常因贪小便宜或口无遮拦惹出祸端，反成了诸多怪谈事件的引线人物。',tags:['王麻子','地痞','无赖','引线']},
+{id:'c8',name:'黑白无常',aka:'阴差·索命勾魂',type:'阴司鬼神',emoji:'⚫',attrs:{身份:'阴间勾魂使者',法器:'哭丧棒·锁链',职责:'引魂赴阴司',特征:'一黑一白'},desc:'阴司差役，奉命至阳间勾摄将死之人的魂魄。一身皂白、手持锁链哭丧棒，冷面无私却也讲规矩。二狗过阴时常与之交涉周旋。',tags:['阴差','勾魂','锁链','阴司']},
+{id:'c9',name:'判官',aka:'阴司主簿·执掌生死簿',type:'阴司鬼神',emoji:'📕',attrs:{身份:'阴间判官',法器:'生死簿·判官笔',职责:'核定功过寿数',特征:'铁面'},desc:'阴司执掌生死簿的官员，朱笔一勾便定人生死寿数。过阴的阴阳先生常需向其陈情，为苦主改判、续命或申冤。',tags:['判官','生死簿','阴司','续命']},
+{id:'c10',name:'阎罗王',aka:'阴司之主·十殿之尊',type:'阴司鬼神',emoji:'👑',attrs:{身份:'阴间最高审判',居所:'森罗殿',职责:'裁定阴阳大案',特征:'威严'},desc:'阴间十殿之主，坐镇森罗殿，统辖一切亡魂与阴司案卷。涉及阴阳两界的大案、冤魂申雪，往往要惊动到阎罗一层。',tags:['阎罗','森罗殿','阴司之主']},
+{id:'c11',name:'张天师',aka:'龙虎山正一道·斩妖真人',type:'阴司鬼神',emoji:'☯️',attrs:{身份:'龙虎山天师',门派:'正一道',本事:'符箓·雷法·斩妖',立场:'正道'},desc:'龙虎山正一道的天师，道法高深，善符箓雷法、驱邪斩妖，是阴阳先生一脉在正道里的靠山与榜样。',tags:['张天师','龙虎山','正一道','符箓']},
+{id:'c12',name:'湘西蛊婆',aka:'放蛊高手·山野邪师',type:'山野邪祟',emoji:'🕸️',attrs:{身份:'湘西养蛊老妪',手段:'蛊毒·虫降',居所:'湘西深山',立场:'邪'},desc:'湘西深山里养蛊的老妪，以虫蛊役人、害人于无形。书中多桩怪事皆由蛊毒引发，是二狗对阵的棘手对手。',tags:['湘西','蛊婆','蛊毒','邪师']},
+{id:'c13',name:'狐仙(胡三太爷)',aka:'山野精怪·亦正亦邪',type:'山野邪祟',emoji:'🦊',attrs:{身份:'修炼成精的狐',神通:'幻化·附体·报应',立场:'看缘法',居所:'野庙古洞'},desc:'民间信仰中修炼有成的狐精，能幻化人形、附体示警、施报应。对人有恩报恩、有怨报怨，与阴阳先生常是井水不犯河水的默契，亦能结为助力。',tags:['狐仙','胡三太爷','精怪','附体']},
+{id:'c14',name:'青衣',aka:'含冤女鬼·水边怨魂',type:'山野邪祟',emoji:'👻',attrs:{身份:'含冤而亡的女魂',特征:'青衣缟素',执念:'未雪之冤',居所:'水边古宅'},desc:'一缕含冤而亡的青衣女魂，因冤屈未雪徘徊不去，化作祟害人。二狗需查其冤由、了却执念方能超度，是苦主化厉鬼的典型。',tags:['女鬼','青衣','冤魂','超度']},
+{id:'c15',name:'僵尸(起尸)',aka:'失镇之尸·跳踉索命',type:'山野邪祟',emoji:'🧟',attrs:{身份:'失镇而起的尸体',特征:'双足并跳·畏寒',克制:'黑驴蹄子·墨斗线·镇魂钉',成因:'镇煞失效'},desc:'因镇煞失当或风水破败而起尸的僵尸，双足并拢跳踉而行，力大不畏痛。需以黑驴蹄子、墨斗线、镇魂钉等法器重新镇压，是民间坟葬题材里最常见也最凶险的邪祟。',tags:['僵尸','起尸','黑驴蹄子','镇魂钉']},
+{id:'c16',name:'水猴子(水鬼)',aka:'河潭冤魂·索替身',type:'山野邪祟',emoji:'🐒',attrs:{身份:'溺亡者所化水鬼',行为:'拖人下水觅替身',居所:'深潭河汊',破解:'超度·断水煞'},desc:'溺亡之人的怨气所化，常年潜伏河潭，伺机将活人拖入水中以寻替身解脱。二狗多以超度、断水煞之法化解，而非一味诛杀。',tags:['水鬼','水猴子','替身','河潭']},
+{id:'c17',name:'阴媒(香娘子)',aka:'通灵媒婆·传话阴阳',type:'阴阳先生',emoji:'🕯️',attrs:{身份:'湘西通灵媒婆',本事:'问神·传话',立场:'中立',作用:'阴阳递话'},desc:'湘西一带替人打扮作法驱邪或问神传话的香娘子。介于阴阳之间，既能通灵问神，也能替活人向阴间递话，是民间巫傩体系里的重要角色。',tags:['阴媒','香娘子','通灵','巫傩']},
+{id:'c18',name:'黄皮子(黄大仙)',aka:'地仙·擅迷魂讨封',type:'山野邪祟',emoji:'🦡',attrs:{身份:'修炼的黄鼠狼精',神通:'迷魂·讨封',特征:'最忌人言破',居所:'荒坟野地'},desc:'东北与民间皆有的地仙，修炼有成者能迷魂惑人、使人癫狂，又最爱拦路讨封求人赞其像人。一句错话便招来缠磨，是阴阳先生常遇的小精怪。',tags:['黄皮子','黄大仙','地仙','讨封']},{id:'c19',name:'清风道长',aka:'龙虎山支脉·正一道士',type:'阴阳先生',emoji:'🧹',attrs:{身份:'正一道士',门派:'龙虎山支脉',本事:'符箓·斋醮·清微雷法',立场:'正道'},desc:'龙虎山支脉的正一道士，精于符箓与斋醮，常助二狗行清微雷法、打醮安龙。是阴阳先生一脉在正道里的同参。',tags:['清风','正一','道士','符箓','龙虎山']},{id:'c20',name:'赵阴阳',aka:'邻县老仵作·看尸断案',type:'阴阳先生',emoji:'🔍',attrs:{身份:'邻县老仵作兼阴阳',本事:'验尸·断横死之因',与主角:'被请教'},desc:'邻县做了一辈子仵作又兼通阴阳的老先生，最懂尸变之兆、断横死冤屈之因。二狗逢疑案常登门请教。',tags:['赵阴阳','仵作','看尸','断案','前辈']},{id:'c21',name:'城隍爷',aka:'一方阴间父母官',type:'阴司鬼神',emoji:'🏯',attrs:{身份:'掌一城阴籍之神',职责:'监察善恶·约束野鬼',居所:'城隍庙',特征:'阴间父母官'},desc:'掌一城阳世阴籍、监察一方善恶的阴间父母官，城隍庙即其衙署。二狗过阴、清宅时常与本地城隍打点，求其约束辖下野鬼。',tags:['城隍','阴官','监察','城隍庙']},{id:'c22',name:'土地公',aka:'一方小神·田间地头',type:'阴司鬼神',emoji:'🪨',attrs:{身份:'管一方田土山野之神',本事:'知本地龙脉孤坟',与主角:'点穴时打听',立场:'中立'},desc:'掌管一方田土山野的小神，最知本地风水龙脉、孤坟野鬼的来龙去脉。二狗点穴查事，常先向土地公焚香问讯。',tags:['土地','山神','本地','风水','问讯']},{id:'c23',name:'钟馗',aka:'镇宅圣君·斩鬼天师',type:'阴司鬼神',emoji:'🪓',attrs:{身份:'镇宅斩鬼之神',法相:'相貌奇伟·食恶鬼',用途:'奉像镇煞',立场:'正'},desc:'民间奉为镇宅斩鬼的圣君，相貌奇伟、专食恶鬼。二狗镇煞驱邪时常奉钟馗像、借其威以慑厉祟。',tags:['钟馗','斩鬼','镇宅','圣君']},{id:'c24',name:'牛头马面',aka:'阴司勾魂双差',type:'阴司鬼神',emoji:'👹',attrs:{身份:'阴司勾魂差役',法器:'钢叉·锁链',职责:'引魂索命',特征:'一牛一马'},desc:'阴司另一对勾魂差役，牛头马面，手持钢叉锁链，与黑白无常同司引魂索命。二狗过阴时每每与之照面。',tags:['牛头马面','阴差','钢叉','阴司']},{id:'c25',name:'孟婆',aka:'奈何桥头递汤人',type:'阴司鬼神',emoji:'🍲',attrs:{身份:'掌孟婆汤之神',位置:'奈何桥头',用途:'忘前尘入轮回',与主角:'常求缓汤'},desc:'奈何桥头掌孟婆汤的女神，亡魂饮之忘却前尘再入轮回。二狗过阴至桥畔，常为苦主求缓汤、留一缕记忆以申冤。',tags:['孟婆','忘川','轮回','奈何桥']},{id:'c26',name:'东岳大帝',aka:'泰山府君·统辖幽冥',type:'阴司鬼神',emoji:'⛰️',attrs:{身份:'古传幽冥之主',职责:'统辖魂魄·裁定大案',居所:'岱岳',特征:'至尊'},desc:'古来视为泰山治鬼、统辖幽冥魂魄之神，是阴司体系的更高一层主宰。申大冤、改大判往往上达东岳大帝。',tags:['东岳大帝','泰山府君','幽冥','统辖']},{id:'c27',name:'二郎神',aka:'显圣真君·镇邪伏魔',type:'阴司鬼神',emoji:'🔱',attrs:{身份:'伏魔真君',法相:'三眼·携哮天犬',本事:'斩蛟·镇水·降精',立场:'正'},desc:'民间与道教崇奉的伏魔真君，额生三眼、携哮天犬，斩蛟镇水、降服精怪，是阴阳先生镇邪的靠山神祇。',tags:['二郎神','显圣真君','伏魔','三眼']},{id:'c28',name:'碧霞元君',aka:'泰山娘娘·护佑妇人',type:'阴司鬼神',emoji:'🪷',attrs:{身份:'泰山娘娘',职责:'送子保育·护佑妇婴',居所:'岱岳',立场:'慈'},desc:'泰山碧霞元君，主保育送子、护佑妇人婴孩。凡间苦主中产厄、婴魂之事，常向其祈愿，二狗亦多助其了愿。',tags:['碧霞元君','泰山娘娘','送子','护幼']},{id:'c29',name:'旱魃',aka:'旱灾之尸·赤地千里',type:'山野邪祟',emoji:'🔥',attrs:{身份:'致旱的尸怪',特征:'不腐·目开',破解:'掘坟焚魃',危害:'赤地千里'},desc:'传说中引起旱灾的尸怪，新葬之尸若久不腐且目开，便是旱魃出世，所过赤地千里。二狗遇大旱奇事，须掘坟焚魃以解。',tags:['旱魃','旱灾','焚尸','赤地']},{id:'c30',name:'画皮鬼',aka:'披人皮之厉鬼',type:'山野邪祟',emoji:'🎭',attrs:{身份:'以人皮为衣的厉鬼',手段:'幻作美人·食心肝',破解:'符镜照本相',危害:'食人心'},desc:'以人皮为衣、幻作美人的厉鬼，专食人心肝。二狗须以符镜照出其本相，再施镇煞收其魂，方解此祟。',tags:['画皮','厉鬼','食心','照妖']},{id:'c31',name:'红衣厉鬼',aka:'怨气凝结·血衣索命',type:'山野邪祟',emoji:'👘',attrs:{身份:'含极大冤屈而亡者所化',特征:'着红衣·怨气最盛',破解:'查冤·了愿·超度',危害:'索命最烈'},desc:'含极大冤屈、着红衣而亡者所化之厉鬼，怨气最盛、索命最烈。非超度不能解，须查其冤由、了却其愿方可安。',tags:['红衣','厉鬼','血衣','索命']},{id:'c32',name:'猫脸老太',aka:'猫鬼·窃人寿精',type:'山野邪祟',emoji:'🐱',attrs:{身份:'老猫修成之精/蓄猫鬼术',手段:'夜半化老妪·窃精气',破解:'鸡血·符镜',危害:'移祸于人'},desc:'老猫修炼成精，或有人蓄猫鬼之术，夜半化老妪窃取人精气、移祸于人。二狗以鸡血、符镜破其术、送其祟。',tags:['猫脸老太','猫鬼','窃精','畜修']},{id:'c33',name:'白仙',aka:'刺猬仙·掌治病财运',type:'山野邪祟',emoji:'🦔',attrs:{身份:'五大家仙之一(刺猬)',神通:'治病·掌财运',立场:'看缘法',危害:'缠磨冒犯者'},desc:'民间五大家仙之一，刺猬修炼而成，据说能治病、掌财运，亦会缠磨冒犯者。与黄仙同属地仙一脉，二狗多以礼敬化解。',tags:['白仙','刺猬','五大家仙','治病']},{id:'c34',name:'常仙',aka:'蛇仙·掌繁衍智慧',type:'山野邪祟',emoji:'🐍',attrs:{身份:'五大家仙之一(蛇)',神通:'掌繁衍·智慧',立场:'受香火',危害:'触巢遭报'},desc:'五大家仙之一，蛇修炼而成，掌繁衍与智慧，庙中常受乡人香火。触犯其巢穴者多遭报应，二狗敬而远之。',tags:['常仙','蛇仙','五大家仙','繁衍']},{id:'c35',name:'柳树精',aka:'百年老柳·聚阴成灵',type:'山野邪祟',emoji:'🌳',attrs:{身份:'百年老柳聚阴成精',手段:'迷人·藏魂于树',破解:'断根·镇灵',危害:'村口祟源'},desc:'百年老柳聚阴成精，能迷人、将魂藏于树身，村口老柳多为祟源。二狗须断其根、镇其灵，方绝后患。',tags:['柳树精','老柳','聚阴','藏魂']},{id:'c36',name:'太岁',aka:'地下凶神·动土招灾',type:'山野邪祟',emoji:'🟤',attrs:{身份:'地下凶煞(肉灵芝)',特征:'太岁头上动土',破解:'安镇化解',危害:'灾祸连连'},desc:'民间所谓“太岁头上动土”的地下凶煞，掘地遇之则灾祸连连。二狗点穴下葬最忌冲犯太岁，须安镇化解方保平安。',tags:['太岁','肉灵芝','凶煞','动土']},{id:'c37',name:'镜中鬼',aka:'附镜之祟·照人夺魂',type:'山野邪祟',emoji:'🪩',attrs:{身份:'附于古镜之祟',手段:'夜半自镜中伸手',破解:'红布蒙镜·符钉封',危害:'照人夺魂'},desc:'附于古镜之中的祟，夜半自镜中伸手、照人夺魂。二狗以红布蒙镜、符钉封之，断其与阳世之连。',tags:['镜中鬼','附镜','夺魂','封镜']},{id:'c38',name:'笔仙',aka:'问灵之祟·请灵落字',type:'山野邪祟',emoji:'📝',attrs:{身份:'请灵问事所召之祟',成因:'少年请灵',破解:'收魂送祟',危害:'中邪缠身'},desc:'少年以笔碟请灵问事，召来的未必是善灵，反招游魂缠身。二狗多遇因此中邪者，须收魂、送祟以解。',tags:['笔仙','碟仙','问灵','中邪']},{id:'c39',name:'冥婚新娘',aka:'为逝者配阴亲的苦主',type:'凡间苦主',emoji:'💍',attrs:{身份:'被配冥婚/误嫁亡魂的女子',厄难:'陷阴亲之厄',破解:'解阴契·破冥婚',关联:'阴婚喜堂'},desc:'被配冥婚、或误嫁亡魂的女子，活人陷于阴亲之厄。二狗须解阴契、破冥婚、安双方之魂，方能将其救出。',tags:['冥婚','阴亲','新娘','苦主']},{id:'c40',name:'产厄妇人',aka:'血光之灾·婴魂缠身',type:'凡间苦主',emoji:'🤱',attrs:{身份:'生产遇厄的妇人',厄难:'血光煞·婴魂不散',破解:'收魂·安胎·谢土',关联:'碧霞元君'},desc:'生产时遇血光煞、婴魂不散而缠身的妇人。二狗以收魂、安胎、谢土之法救度，亦常祈碧霞元君护佑。',tags:['产厄','血光','婴魂','谢土']},{id:'c41',name:'守村孤老',aka:'看顾村庙的孤身老人',type:'凡间苦主',emoji:'👵',attrs:{身份:'村中独居看庙老人',作用:'最先察觉异动',立场:'报信兼受害',关联:'土地庙'},desc:'村中独自看庙守坟的老人，常最先察觉邪祟异动，也是怪谈事件的报信人与受害者，二狗多从其口中得线索。',tags:['守村','孤老','看庙','报信']},{id:'c42',name:'走方郎中',aka:'游方医者·兼施符药',type:'阴阳先生',emoji:'⚕️',attrs:{身份:'游方医者',本事:'针灸草药·略懂辟瘟符',与主角:'乡野交集',立场:'正'},desc:'走方卖药兼施民间符药的郎中，懂些针灸草药与辟瘟符，与二狗在乡野偶有交集，医道与阴阳术互补长短。',tags:['郎中','游医','符药','草药']},{id:'c43',name:'夜游神',aka:'巡夜之游神·录善恶',type:'阴司鬼神',emoji:'🌒',attrs:{身份:'昼夜巡行之神',职责:'查阳世善恶·报阴司',特征:'夜出昼伏',立场:'监察'},desc:'昼夜巡行阳世的游神之一，夜出记录人间善恶功过，上达阴司。二狗夜行过阴时偶与之错身，最为阴司监察之眼。',tags:['夜游神','巡神','监察','阴司']},{id:'c44',name:'日游神',aka:'巡昼之游神·察功过',type:'阴司鬼神',emoji:'☀️',attrs:{身份:'昼夜巡行之神',职责:'白日录善恶',特征:'昼出夜伏',立场:'监察'},desc:'与夜游神相对应，白日巡行记录人间功过。阴阳先生白日行法，亦在其监察之下，行事须合阴德。',tags:['日游神','巡神','功过','监察']},{id:'c45',name:'地藏王',aka:'幽冥教主·度尽地狱',type:'阴司鬼神',emoji:'🕯️',attrs:{身份:'幽冥教主菩萨',宏愿:'地狱不空誓不成佛',居所:'地藏道场',立场:'慈'},desc:'幽冥教主，发愿度尽地狱众生方成佛。阴司体系里慈悲一端，二狗过阴每闻其名，超度厉鬼亦常借其愿力。',tags:['地藏','幽冥教主','度亡','慈悲']},{id:'c46',name:'阴兵',aka:'城隍阎罗麾下阴军',type:'阴司鬼神',emoji:'🪖',attrs:{身份:'阴司兵卒',统属:'城隍·阎罗',用途:'押魂·助阵',特征:'无声行军'},desc:'城隍与阎罗麾下的阴间兵卒，押解亡魂、听调助阵。二狗过阴请得城隍阴兵，方能在群邪之战中稳住阵脚。',tags:['阴兵','阴军','押魂','助阵']},{id:'c47',name:'枷锁鬼卒',aka:'戴枷锁之狱卒',type:'阴司鬼神',emoji:'⛓️',attrs:{身份:'阴司狱卒',法器:'铁链·枷锁',职责:'看押罪魂',特征:'面目模糊'},desc:'阴司看押罪魂的狱卒，手持铁链枷锁，面目模糊可怖。二狗入枉死城、森罗各殿探案时，常与之照面。',tags:['鬼卒','枷锁','狱卒','阴司']},{id:'c48',name:'胡四太奶',aka:'狐仙女祖·胡门女辈',type:'山野邪祟',emoji:'🦊',attrs:{身份:'狐仙一脉女祖',神通:'疗疾·护幼·报应',立场:'看缘法',与主角:'时有相助'},desc:'胡三太爷同脉之女狐仙，民间尊为胡四太奶，善疗疾护幼、施报应。与二狗一脉相处亦正亦邪，常于危难暗助。',tags:['胡四太奶','狐仙','女祖','护幼']},{id:'c49',name:'黄二大爷',aka:'黄仙兄长·地仙长辈',type:'山野邪祟',emoji:'🦡',attrs:{身份:'黄大仙之兄长',神通:'迷魂·讨封·报应',立场:'看缘法',居所:'荒坟野地'},desc:'黄大仙之兄长一辈的地仙，迷魂讨封本事更老辣。二狗遇黄家旧事，多先以礼敬化解，免招缠磨。',tags:['黄二大爷','黄仙','地仙','讨封']},{id:'c50',name:'灰仙',aka:'灰家·鼠精保家仙',type:'山野邪祟',emoji:'🐭',attrs:{身份:'五大家仙之一(鼠)',神通:'预知·聚财·警讯',立场:'受香火',危害:'遭冒犯则耗财'},desc:'五大家仙之一的灰家，老鼠修炼而成，据说能预知警讯、掌家中聚散。乡人暗供，冒犯者多遭耗财之报。',tags:['灰仙','鼠精','五大家仙','聚财']},{id:'c51',name:'窦仙',aka:'白家·兔精保家仙',type:'山野邪祟',emoji:'🐇',attrs:{身份:'北方保家仙(兔)',神通:'明目·疗眼疾',立场:'受香火',居所:'北方乡野'},desc:'北方保家仙一脉的窦仙，传为兔精，善疗眼疾、明目。与胡黄白柳灰同列乡野香火，二狗北行时常遇其祠。',tags:['窦仙','兔精','保家仙','明目']},{id:'c52',name:'柳青',aka:'柳树精化身书生',type:'山野邪祟',emoji:'🌿',attrs:{身份:'百年老柳所化',形貌:'清秀书生',手段:'迷人·藏魂',破解:'断根镇灵'},desc:'百年老柳聚阴所化的精怪，常幻作清秀书生迷人，将人魂藏于树身。二狗须断其根、镇其灵方绝后患。',tags:['柳青','柳精','书生','藏魂']},{id:'c53',name:'长虫仙',aka:'常仙化身·蛇形地仙',type:'山野邪祟',emoji:'🐲',attrs:{身份:'常仙化身(蛇)',神通:'掌繁衍·智慧',立场:'受香火',危害:'触巢遭报'},desc:'常仙一脉的蛇形化身，掌繁衍与智慧，庙中受乡人香火。触犯其巢穴者多遭报应，二狗敬而远之。',tags:['长虫仙','蛇仙','常仙','繁衍']},{id:'c54',name:'蛛仙',aka:'蜘蛛精·结网迷人',type:'山野邪祟',emoji:'🕷️',attrs:{身份:'老蛛修炼成精',手段:'结网迷人·噬精',破解:'火攻·符镜',危害:'困人于网'},desc:'深山老蛛修炼成精，结网迷人、暗噬精气。二狗入山遇此祟，须以火攻符镜破其网、收其魂。',tags:['蛛仙','蜘蛛精','结网','噬精']},{id:'c55',name:'山魈',aka:'独足山怪·林中作祟',type:'山野邪祟',emoji:'👺',attrs:{身份:'深山独足精怪',特征:'一目一足·喜搞怪',危害:'惊人为乐·移物',破解:'正气·符镇'},desc:'深山之中的独足精怪，一目一足，好以怪声惊人为乐、暗中移物作祟。二狗多以正气压之、符镇其巢。',tags:['山魈','独足','山怪','作祟']},{id:'c56',name:'出马弟子',aka:'立堂口·请仙家上身',type:'阴阳先生',emoji:'🧿',attrs:{身份:'供仙家附体办事者',本事:'立堂口·通仙',立场:'看仙家',与主角:'同道交集'},desc:'供奉胡黄常柳等仙家、立堂口请其附体办事的弟子。与阴阳先生同走阴阳路，二狗北地行时常与之交集切磋。',tags:['出马','弟子','堂口','仙家']},{id:'c57',name:'萨满',aka:'跳大神·北方巫者',type:'阴阳先生',emoji:'🥁',attrs:{身份:'北方萨满巫者',本事:'跳神·放阴·请神',地域:'关外·北方',立场:'通灵'},desc:'北方萨满，以跳神、击鼓放阴、请神附体沟通天地。与阴阳先生异曲同工，二狗北行遇怪常借其鼓声通灵。',tags:['萨满','跳神','放阴','北方']},{id:'c58',name:'端公',aka:'西南傩巫·庆坛放阴',type:'阴阳先生',emoji:'🎭',attrs:{身份:'西南傩巫',本事:'庆坛·跳端公·放阴',地域:'西南·湘西',立场:'通灵'},desc:'西南一带的傩巫，庆坛、跳端公、放阴请神，与湘西巫蛊相接。二狗入苗疆，多赖端公之术通阴阳。',tags:['端公','傩巫','庆坛','西南']},{id:'c59',name:'算命瞎子',aka:'卜卦断命·江湖术士',type:'阴阳先生',emoji:'🔮',attrs:{身份:'走方卜卦先生',本事:'六爻·相术·断命',特征:'目盲心明',与主角:'同道'},desc:'走方卜卦的盲眼先生，目盲而心明，善六爻相术断人吉凶命数。二狗于江湖常遇，互证人生命数。',tags:['算命','瞎子','六爻','断命']},{id:'c60',name:'纸扎匠',aka:'扎纸人·纸活艺人',type:'凡间苦主',emoji:'✂️',attrs:{身份:'扎纸活的手艺人',本事:'扎纸人·纸马·童男童女',关联:'纸人成精',立场:'多半受害'},desc:'专做纸人纸马、童男童女扎活的艺人。所扎纸物若沾了阴气便成精作祟，匠人自己也常卷入怪谈，是二狗常遇的苦主。',tags:['纸扎匠','纸人','扎活','艺人']},{id:'c61',name:'石匠',aka:'掌厌胜·匠门秘手',type:'阴阳先生',emoji:'⚒️',attrs:{身份:'营建石匠',本事:'鲁班厌胜·镇或祸宅',关联:'鲁班术',立场:'看主家'},desc:'营建中的石匠，暗通鲁班厌胜之法，于梁椽基石藏物以镇或祸宅。二狗查凶宅多须请匠人吐露其中玄机。',tags:['石匠','鲁班','厌胜','匠门']},{id:'c62',name:'守坟人',aka:'看管坟场之孤身人',type:'凡间苦主',emoji:'💂',attrs:{身份:'坟场看守',作用:'最先知盗墓起尸',立场:'报信兼受害',关联:'乱葬岗'},desc:'专为富户或义冢看管坟场之人，常最先察觉盗墓、起尸、野鬼异动，亦多成怪谈的报信人与受害者。',tags:['守坟','看坟','报信','坟场']},{id:'c63',name:'望门寡',aka:'未嫁先寡·遭阴亲',type:'凡间苦主',emoji:'🕯️',attrs:{身份:'未过门而夫亡的女子',厄难:'被配阴亲·缠磨',破解:'破冥婚·解阴契',关联:'冥婚新娘'},desc:'未过门而夫亡的女子，常被家族暗配冥婚、遭亡魂缠磨。二狗破阴契救冥婚新娘，所救多是此类望门寡。',tags:['望门寡','阴亲','苦主','冥婚']},{id:'c64',name:'戏班班主',aka:'唱鬼戏·班主',type:'凡间苦主',emoji:'🎭',attrs:{身份:'乡野戏班班主',关联:'鬼戏台·阴人看戏',作用:'牵出戏台冤魂',立场:'多半受害'},desc:'率戏班走村唱戏的班主，戏台之下常镇着不愿散的魂，夜半阴人自来看戏。二狗安魂多自戏班口中得线索。',tags:['戏班','班主','鬼戏','戏台']},{id:'c65',name:'渡口船工',aka:'摆渡人·水鬼引渡',type:'凡间苦主',emoji:'🚣',attrs:{身份:'河渡船工',关联:'水鬼·溺亡',作用:'亲见索替',立场:'报信'},desc:'守在渡口摆渡的船工，最知水中溺亡与水鬼索替之事，常亲见怪象、向二狗报信，亦多被水煞波及。',tags:['船工','摆渡','水鬼','渡口']},{id:'c66',name:'药铺掌柜',aka:'懂草药符药的坐堂',type:'阴阳先生',emoji:'💊',attrs:{身份:'药铺坐堂先生',本事:'草药·略懂辟瘟符',与主角:'乡野交集',立场:'正'},desc:'坐堂药铺的先生，通草药医理、略懂辟瘟符方，与二狗在乡野偶有交集，医道与阴阳术互补长短。',tags:['药铺','掌柜','草药','符药']},{id:'c67',name:'游方僧',aka:'云游和尚·超度行脚',type:'阴阳先生',emoji:'🧎',attrs:{身份:'云游行脚僧',本事:'诵经·超度·禅机',与主角:'佛道互鉴',立场:'正'},desc:'云游四方的行脚和尚，以诵经超度、机锋点化行走人间。与阴阳先生佛道互鉴，二狗过阴救度时常得其助。',tags:['游方僧','和尚','超度','行脚']},{id:'c68',name:'李半仙',aka:'同行对手·争地盘',type:'阴阳先生',emoji:'🤵',attrs:{身份:'另一路阴阳先生',特征:'半桶水·好争名',与主角:'竞争兼合作',立场:'利字当头'},desc:'与二狗争地盘的同行先生，本事半桶水却好争名夺利，时而为难二狗、时而又被迫合作，是行当里真实的另一面。',tags:['李半仙','同行','对手','争名']},{id:'c69',name:'土地婆',aka:'土地公之伴·一方小神',type:'阴司鬼神',emoji:'👵',attrs:{身份:'土地公之配偶神',本事:'知本地细碎事',立场:'中立慈和',关联:'土地庙'},desc:'与土地公相伴的一方小神，慈和细碎，最知本地田头巷尾的鸡零狗碎与孤坟野鬼。二狗问讯亦常向土地婆打听。',tags:['土地婆','土地','小神','慈和']},{id:'c70',name:'狐媚',aka:'狐仙迷人·幻色惑心',type:'山野邪祟',emoji:'💋',attrs:{身份:'狐仙迷人化身',手段:'幻作美人·惑心志',破解:'符镜照·定力',危害:'迷魂失智'},desc:'狐仙中专司迷人的一脉，幻作绝色惑人心志、窃人精气。二狗须以符镜照破、凭定力破其媚术，方保清明。',tags:['狐媚','狐仙','迷人','惑心']}],weapons:[
+{id:'w1',name:'桃木剑',type:'驱邪利器',emoji:'🗡️',attrs:{材质:'千年老桃木为上',用途:'斩煞·驱鬼·画空敕令',克应:'属阳克阴',用法:'持剑凌空书符'},desc:'阴阳先生最常用的法器。桃木性辛温、属阳，自古被视为克阴煞之上品，以千年老桃木为佳。临阵持剑凌空书符、斩断煞气、逼退邪祟，是出行必带的锋。',tags:['桃木','驱鬼','属阳','千年为佳']},
+{id:'w2',name:'风水罗盘',type:'堪舆法器',emoji:'🧭',attrs:{主人:'阴阳先生',用途:'定方位·辨龙脉·寻吉穴',关键:'二十四山向',用法:'下盘格龙立向'},desc:'阴阳先生的眼睛。盘面二十四山向、八卦天干地支俱全，用以堪舆风水、格龙立向、寻龙点穴、判定宅地吉凶与煞气来去，是点选宅邸、起坟下葬的根本依凭。',tags:['罗盘','风水','二十四山','点穴']},
+{id:'w3',name:'铜铃',type:'招魂法器',emoji:'🔔',attrs:{用途:'招魂·引路·惊散阴邪',声音:'清越震幽',配合:'过阴·引魂灯',用法:'摇铃召魂'},desc:'铜质小铃，摇之声清越，能穿透阴阳。过阴时摇铃招魂、为游魂引路；平日亦能震散贴近的阴邪之气，是阴阳先生随身必备之物。',tags:['铜铃','招魂','引路','震邪']},
+{id:'w4',name:'朱砂',type:'画符材料',emoji:'🔴',attrs:{用途:'调墨画符·点煞镇穴',色属:'赤(火)',配合:'黄符纸·雄鸡血',用法:'研末调符'},desc:'辰州朱砂，色赤属火，阳气极盛。与黄符纸、雄鸡血同用以调墨画符，亦可点于穴眼、门楣镇压煞气。一抹朱红，便是阴阳先生的血与令。',tags:['朱砂','画符','赤火','镇煞']},
+{id:'w5',name:'招魂幡',type:'招魂法器',emoji:'🚩',attrs:{用途:'招引亡魂·指引归路',形制:'白布长幡书讳',配合:'铜铃·引魂灯',用法:'立于灵前招魂'},desc:'白布长幡，上书的讳字与符文，立于灵前或路边招引迷失的亡魂归位。常配合铜铃、引魂灯使用，是丧葬、过阴仪式里指引魂魄的旗。',tags:['招魂幡','引魂','白幡','丧葬']},
+{id:'w6',name:'五帝钱',type:'镇宅法器',emoji:'🪙',attrs:{组成:'顺治至嘉庆五朝铜钱',用途:'镇宅·挡煞·化冲',挂法:'门楣·梁下',用法:'串挂化煞'},desc:'以清代顺治、康熙、雍正、乾隆、嘉庆五朝铜钱串成，聚五方之气，专镇宅邸、挡路冲、化形煞。常悬于门楣梁下护一家平安，是民间最普及的辟邪物。',tags:['五帝钱','镇宅','挡煞','铜钱']},
+{id:'w7',name:'黑驴蹄子',type:'镇尸利器',emoji:'🐴',attrs:{用途:'克制僵尸·塞口制尸',克应:'僵尸最忌',配合:'墨斗线·镇魂钉',用法:'塞尸口或掷地'},desc:'取自黑驴的蹄子，为克制僵尸的专物。僵尸最忌黑驴蹄子之气，临阵掷地或塞其口，能令尸身僵滞失能，是起尸现场保命的关键法器。',tags:['黑驴蹄子','僵尸','克制','保命']},
+{id:'w8',name:'墨斗线',type:'封镇法器',emoji:'📏',attrs:{用途:'弹墨封门·划界断煞',配合:'黑驴蹄子·桃符',用法:'弹墨成界'},desc:'木工墨斗改作的法器，蘸朱墨弹出笔直线，用以封门、划界、断煞气去路。墨线一成，阴邪不得越界，常与黑驴蹄子、镇魂钉配合镇压起尸。',tags:['墨斗','弹墨','封门','断煞']},
+{id:'w9',name:'糯米',type:'驱邪材料',emoji:'🌾',attrs:{用途:'吸煞·拔毒·验尸',用法:'撒地·敷伤',配合:'雄黄·公鸡血',原理:'米性吸附阴气'},desc:'寻常白糯米，却是阴阳先生驱邪的便宜利器。撒于地可吸附阴煞、显形足迹；敷于被咬伤口可拔毒；遇邪祟尸毒时更可验明伤势，是出行必带之物。',tags:['糯米','吸煞','拔毒','验尸']},
+{id:'w10',name:'雄鸡血',type:'破煞材料',emoji:'🐓',attrs:{用途:'破煞·画符·点睛',色属:'至阳之血',配合:'朱砂·黄符',用法:'现取现用'},desc:'大红公鸡之血，至阳之物。用以调朱砂画符、点开天眼、破阴煞迷阵。取血须现杀现用，阳气最盛时方有效验，是诸多法事里的引子。',tags:['公鸡血','至阳','破煞','画符']},
+{id:'w11',name:'八卦镜',type:'镇宅法器',emoji:'🪞',attrs:{用途:'反射煞气·照妖显形',挂法:'正对煞方悬于门',配合:'五帝钱',用法:'镜对煞方'},desc:'凹镜或平镜刻八卦纹，悬于门楣正对煞方，能将直冲而来的煞气反射回去，亦可照出妖邪本相。是民间阳宅风水里最常见的一道盾。',tags:['八卦镜','反射','照妖','镇宅']},
+{id:'w12',name:'黄符纸',type:'画符材料',emoji:'📜',attrs:{用途:'承载符箓敕令',配合:'朱砂·雄鸡血',要诀:'心诚气顺一笔成',用法:'敕笔书符'},desc:'特制黄裱纸，承载符箓的载体。以朱砂或鸡血调墨，念咒敕笔，一气成书符文，可镇、可驱、可招、可护。画符最忌中途停顿、心意不专。',tags:['黄符','符箓','敕令','书符']},
+{id:'w13',name:'镇魂钉(桃木桩)',type:'镇尸利器',emoji:'🔩',attrs:{用途:'钉穴·镇尸·定魂',材质:'桃木或铁',配合:'墨斗线·黑驴蹄子',用法:'钉尸要害'},desc:'桃木或铁制的长钉，用于钉住起尸之要害、镇压于棺穴、定住游魂不使妄动。与墨斗线、黑驴蹄子三位一体，是镇字诀的硬手段。',tags:['镇魂钉','桃木桩','镇尸','定魂']},
+{id:'w14',name:'六爻金钱',type:'占卜法器',emoji:'🪙',attrs:{用途:'起卦·断吉凶·问天机',方法:'三枚铜钱六摇成卦',配合:'易理·阴阳',用法:'摇钱起卦'},desc:'三枚铜钱或专用金钱，以六摇之法成六爻卦象，配以易理推断吉凶、决断行止、窥探天机。阴阳先生道天机本事的一大依凭。',tags:['六爻','铜钱','占卜','断吉凶']},
+{id:'w15',name:'天师法印',type:'敕令法器',emoji:'🧧',attrs:{用途:'盖符敕令·调兵遣将',印文:'雷霆都司等讳',配合:'黄符·朱砂',用法:'符尾盖印生效'},desc:'刻有雷霆都司、北极驱邪等道教讳字的法印，盖于符尾方使符箓生威、可调遣天兵阴将。是符箓从纸变为令的最后一押。',tags:['法印','敕令','符尾','调兵']},{id:'w16',name:'黑狗血',type:'破煞材料',emoji:'🐕',attrs:{用途:'破阴煞·破降头·画符点睛',色属:'至阳至刚',配合:'雄鸡血并称血引',用法:'现取现用'},desc:'黑狗之血，至阳至刚，破阴煞、破降头、画符点睛皆可用，与雄鸡血并称阴阳先生两大血引，临阵煞气最盛时泼之即散。',tags:['黑狗血','至阳','破煞','血引']},{id:'w17',name:'五雷号令',type:'敕令法器',emoji:'⚡',attrs:{用途:'召雷部神将·催动雷法',形制:'刻五雷号令之令牌',配合:'符箓·禹步',用法:'拍案发令'},desc:'刻“五雷号令”的木质或铁质令牌，行法时拍案召雷部神将、催动雷法，是发号施令的硬凭，正一道士斩妖时常用。',tags:['五雷号令','令牌','雷法','召将']},{id:'w18',name:'七星剑',type:'驱邪利器',emoji:'⚔️',attrs:{用途:'斩煞·引星力',形制:'剑身錾北斗七星',配合:'踏罡步斗',用法:'持剑步斗'},desc:'剑身錾北斗七星，较桃木剑更利，临阵斩煞、踏罡步斗时持之引动星力，是正一道士常佩之锋，亦与桃木剑并用。',tags:['七星剑','北斗','斩煞','正一']},{id:'w19',name:'桃符',type:'镇宅法器',emoji:'🪵',attrs:{用途:'驱邪纳福·镇宅',形制:'两块桃木板书神荼郁垒',挂法:'悬于门首',用法:'书讳镇门'},desc:'两块桃木板书神荼郁垒讳字，悬于门首驱邪纳福，是春联与门神的前身，亦作镇宅之凭，与桃木剑同出一源。',tags:['桃符','桃木','门神','镇宅']},{id:'w20',name:'泰山石敢当',type:'镇宅法器',emoji:'🗿',attrs:{用途:'挡煞·止冲煞',形制:'刻石敢当之石碑',立处:'村口·路冲·宅前',用法:'立石镇方'},desc:'刻“石敢当”三字的石碑，立于村口、路冲、宅前，挡煞镇邪、止冲煞，是民间最古朴也最普遍的镇物。',tags:['石敢当','石碑','挡煞','镇宅']},{id:'w21',name:'三清铃',type:'招魂法器',emoji:'🛎️',attrs:{用途:'召神将·净场驱邪',形制:'山字柄刻三清讳',配合:'铜铃同类',用法:'摇铃净场'},desc:'道士所执之法铃，柄刻三清讳，摇之召集神将、净场驱邪，与铜铃功用相近而更近道门，斋醮时不可或缺。',tags:['三清铃','帝钟','净场','召将']},{id:'w22',name:'法绳',type:'封镇法器',emoji:'🪢',attrs:{用途:'捆缚起尸·系住邪祟',做法:'浸符水·系诀',配合:'镇魂钉',用法:'捆妖系祟'},desc:'浸过符水、系过诀的麻绳，用以捆缚起尸、系住邪祟，配合镇魂钉使用，是“困”字诀的硬件。',tags:['法绳','捆妖','系祟','封镇']},{id:'w23',name:'符水',type:'疗疾法药',emoji:'💧',attrs:{用途:'内服疗疾·外洒净秽',做法:'符箓焚化入水',配合:'朱砂·雄鸡血',用法:'饮或洒'},desc:'以符箓焚化入水，令病人饮下疗疾，或洒地净秽驱邪，是内服外用的便宜法药，阴阳先生随身常备。',tags:['符水','焚符','疗疾','净秽']},{id:'w24',name:'雷击木',type:'驱邪材料',emoji:'🌩️',attrs:{用途:'克阴邪·制护身器',成因:'遭雷劈而不朽',配合:'桃木剑',用法:'制器佩戴'},desc:'遭雷击而不朽之木，集天地雷威，最克阴邪，多制为法器或挂件护身，与桃木并称阴阳先生的木中至宝。',tags:['雷击木','雷威','克阴','护身']},{id:'w25',name:'雄黄',type:'驱邪材料',emoji:'🟡',attrs:{用途:'驱蛇虫·解毒·净秽',用法:'研末撒地·入酒',配合:'糯米·朱砂',用法:'端午饮雄黄'},desc:'矿物雄黄，性烈解毒、驱蛇虫与阴秽，常研末撒地、入酒，端午饮雄黄即此俗，亦为阴阳先生常备之物。',tags:['雄黄','驱虫','解毒','撒地']},{id:'w26',name:'红线',type:'封镇法器',emoji:'🧵',attrs:{用途:'系魂·连姻·串法器',配合:'和合术·收魂',用法:'系腕·串钱',形制:'朱丝或红绳'},desc:'朱线或红丝，用以系魂、连姻、串起铜钱等法器，和合术与收魂时常见其用，一缕红线牵动阴阳两界。',tags:['红线','系魂','和合','串器']},{id:'w27',name:'法坛',type:'请神法器',emoji:'🪔',attrs:{用途:'设坛·供神位·行法',布置:'香花灯果·三清位',配合:'立堂口·打醮',用法:'布坛请神'},desc:'设坛所用的香案供台，供三清神位、香花灯果，是立堂口、请神、打醮的基盘，坛立得稳，法事方灵。',tags:['法坛','香案','设坛','请神']},{id:'w28',name:'鲁班尺',type:'堪舆法器',emoji:'📏',attrs:{用途:'量度阳宅门窗吉凶',形制:'刻鲁班尺星度',配合:'点穴·安门',用法:'量度定吉凶'},desc:'匠门与风水先生共用的尺，刻度对应吉凶星度，用以量度阳宅门窗、梁柱的方位尺寸，定其吉凶。安门动土前必量，错一寸便招祸。',tags:['鲁班尺','量度','阳宅','吉凶']},{id:'w29',name:'照妖镜',type:'镇宅法器',emoji:'🪞',attrs:{用途:'照出妖邪本相',形制:'铜镜錾八卦',配合:'八卦镜',用法:'对祟一照'},desc:'专司照妖的铜镜，錾八卦纹，对妖邪一照便显本相，破其幻化迷阵。较八卦镜更重“显形”，是破画皮、狐媚之必备。',tags:['照妖镜','铜镜','显形','破幻']},{id:'w30',name:'长命锁',type:'护身法器',emoji:'🔒',attrs:{用途:'护婴孩魂魄不散',材质:'银或铜锁',配合:'收惊·喊魂',用法:'佩戴胸前'},desc:'为婴孩佩戴的银铜锁，寓意锁住性命、护其魂魄不散。二狗救产厄婴魂、收惊喊魂时，多令佩戴长命锁以固魂。',tags:['长命锁','护婴','锁魂','佩戴']},{id:'w31',name:'护身符',type:'画符材料',emoji:'🧧',attrs:{用途:'随身保平安·避小祟',做法:'朱砂书讳于布帛',配合:'开光',用法:'随身佩戴'},desc:'以朱砂书讳于黄布红帛的随身符，保平安、避小祟，是阴阳先生与百姓最常请的便宜法物，开光后尤灵。',tags:['护身符','平安','随身','避祟']},{id:'w32',name:'五毒钱',type:'镇宅法器',emoji:'🪙',attrs:{用途:'镇毒煞·辟瘟',形制:'铸五毒纹铜钱',配合:'雄黄·符水',用法:'悬于门窗'},desc:'铸有五毒纹的铜钱，专镇毒煞、辟瘟祛病，与雄黄符水同用。瘟疫怪事、虫毒之地常悬之护一家。',tags:['五毒钱','镇毒','辟瘟','铜钱']},{id:'w33',name:'八卦钱',type:'镇宅法器',emoji:'🪙',attrs:{用途:'化煞·纳吉',形制:'外圆内方铸八卦',配合:'五帝钱',用法:'悬挂或埋镇'},desc:'外圆内方、铸八卦纹的厌胜钱，化煞纳吉、镇宅护身，常与五帝钱并用，或悬或埋以镇地气。',tags:['八卦钱','厌胜','化煞','纳吉']},{id:'w34',name:'金钱剑',type:'驱邪利器',emoji:'💰',attrs:{用途:'斩邪·镇坛',形制:'百枚铜钱串成剑',配合:'桃木剑·雷符',用法:'悬于堂中'},desc:'以百枚铜钱串成的剑形法器，悬于堂中斩邪镇坛，阳气厚重、专破阴秽。与桃木剑、雷符并列为镇堂之锋。',tags:['金钱剑','铜钱','斩邪','镇坛']},{id:'w35',name:'镇宅符',type:'画符材料',emoji:'📜',attrs:{用途:'贴门镇宅·安家',做法:'朱砂书镇宅讳',配合:'门神·石敢当',用法:'贴于门楣'},desc:'专司镇宅安家的符，朱砂书讳贴于门楣梁下，与门神、石敢当呼应，镇住一家风水气场，使邪祟不得入门。',tags:['镇宅符','贴门','安家','镇煞']},{id:'w36',name:'退煞符',type:'画符材料',emoji:'📜',attrs:{用途:'退散凶煞',做法:'朱砂书退煞令',配合:'墨斗·镇魂钉',用法:'焚化或张贴'},desc:'专司退散凶煞的符，遇风水破局、起尸前兆，焚化或张贴以退煞气、稳住阵脚，是镇煞之术的软先手。',tags:['退煞符','退煞','焚化','稳阵']},{id:'w37',name:'和合符',type:'画符材料',emoji:'💞',attrs:{用途:'助姻缘·和解',做法:'书和合二仙讳',配合:'红线·和合术',用法:'焚化或佩戴'},desc:'书以和合二仙讳的符，助姻缘、解乖离、和人伦。与红线、和合术并用，是“和”字诀的符面体现。',tags:['和合符','姻缘','和解','和合']},{id:'w38',name:'朱砂笔',type:'画符材料',emoji:'🖌️',attrs:{用途:'敕笔书符',材质:'黄毛尖笔',配合:'朱砂·黄符',用法:'念咒敕笔'},desc:'专用于书符的朱砂笔，须先念咒敕笔、引气入锋，方能一笔成符。一支好笔，是画符先生半副本事。',tags:['朱砂笔','敕笔','书符','法笔']},{id:'w39',name:'香炉',type:'请神法器',emoji:'🕯️',attrs:{用途:'焚香请神·供坛',形制:'三足或带耳',配合:'法坛·法印',用法:'插香供神'},desc:'设坛焚香、供神请神的香炉，香云为通神之信使。立堂口、打醮、请神皆赖此一缕香烟上达神听。',tags:['香炉','焚香','请神','供坛']},{id:'w40',name:'往生钱',type:'疗魂法药',emoji:'💴',attrs:{用途:'焚予亡魂·资冥用',形制:'纸钱·金银锞',配合:'超度·施食',用法:'焚化施舍'},desc:'焚化给亡魂的纸钱金银，资其冥中用度，配合超度施食以安魂往生。是了结冤魂、安顿孤鬼的硬通货。',tags:['往生钱','纸钱','超度','资冥']},{id:'w41',name:'银针',type:'疗疾法器',emoji:'💉',attrs:{用途:'针灸疗疾·封穴拔毒',配合:'符水·草药',用法:'刺穴行针'},desc:'中医银针，阴阳先生亦用以针灸疗疾、封穴拔毒，配合符水草药救度苦主。医道与阴阳术合流，常为救人之急。',tags:['银针','针灸','疗疾','拔毒']},{id:'w42',name:'镇魂磬',type:'招魂法器',emoji:'🔔',attrs:{用途:'鸣磬净场·镇魂',形制:'铜磬木槌',配合:'铜铃·引魂灯',用法:'击磬净场'},desc:'铜质之磬，击之声清远，用于净场、镇魂、配合引魂。较铜铃更沉静，适于超度安魂的肃穆法事。',tags:['镇魂磬','铜磬','净场','镇魂']},{id:'w43',name:'门神画像',type:'镇宅法器',emoji:'🚪',attrs:{用途:'镇门驱邪',形制:'绘神荼郁垒或秦琼敬德',配合:'桃符·镇宅符',用法:'贴于大门'},desc:'绘神荼郁垒、或秦琼敬德之画像，贴于大门镇宅驱邪，与桃符同出一源。是民间最普及也最有人情味的护门之物。',tags:['门神','画像','镇门','驱邪']},{id:'w44',name:'魂幡灯',type:'引魂法器',emoji:'🏮',attrs:{用途:'灯幡合一·引魂照路',形制:'幡下悬灯',配合:'招魂幡·铜铃',用法:'立于灵前'},desc:'招魂幡下悬一盏灯的引魂法器，灯照路、幡引魂，灯幡合一更利亡魂归位。过阴、超度时二狗常执之。',tags:['魂幡灯','灯幡','引魂','照路']},{id:'w45',name:'五雷符',type:'画符材料',emoji:'⚡',attrs:{用途:'召雷破邪·镇大祟',做法:'书五雷讳·盖天师印',配合:'五雷号令·雷法',用法:'焚或贴'},desc:'书五雷讳、盖天师印的雷符，专破大祟凶煞，焚化或张贴召雷部神将下击。须雷法根基方能驾驭，是符中至刚。',tags:['五雷符','雷符','破邪','至刚']}],skills:[
+{id:'s1',name:'过阴',aka:'魂魄入阴·过阴曹',type:'阴司之术',emoji:'🌑',attrs:{修习:'阴阳先生',做法:'焚香·守尸·出神',风险:'魂归迟则成走尸',用途:'探阴司·寻亡魂'},desc:'阴阳先生的看家本事。以符香护住阳身、神魂出窍下入阴间，去阴司探问亡魂、查生死簿、了未竟之事。最险处在魂魄须准时归体，迟则阳身成走尸，性命攸关。',tags:['过阴','出神','阴司','探亡魂']},
+{id:'s2',name:'镇煞',aka:'镇压凶煞·定穴安灵',type:'镇压之术',emoji:'⛰️',attrs:{用于:'风水凶地·起尸',法器:'墨斗线·镇魂钉·黑驴蹄子',要诀:'先断其路再镇其根',用途:'安坟·平煞'},desc:'面对风水凶地或失镇起尸时，先以墨斗线断煞路、再以镇魂钉黑驴蹄子钉住要害，将凶煞之气牢牢镇压。是除邪煞本事的核心，错一步便反受其害。',tags:['镇煞','墨斗','镇魂钉','安灵']},
+{id:'s3',name:'画符',aka:'笔敕符箓·传达天令',type:'符箓之术',emoji:'✍️',attrs:{材料:'黄符·朱砂·鸡血',要诀:'敕笔念咒一气成',配合:'天师法印',用途:'驱·镇·招·护'},desc:'以朱砂或鸡血调墨，敕笔念咒，于黄符上一气书就符文，末了盖天师法印方成令。可驱邪、可镇煞、可招魂、可护身，是阴阳先生最常用的软手段。',tags:['画符','符箓','朱砂','天师印']},
+{id:'s4',name:'撒糯米',aka:'布米吸煞·验形显迹',type:'驱邪小术',emoji:'🌾',attrs:{用法:'撒地成圈·敷伤拔毒',原理:'米性吸阴',配合:'雄黄',用途:'防护·验尸'},desc:'将糯米撒成圈护身、或敷于伤口拔毒、或撒地显出阴邪足迹。看似寻常，却是阴阳先生保命与验明邪祟的便宜法门，常与雄黄同用。',tags:['撒糯米','吸煞','拔毒','防护']},
+{id:'s5',name:'点引魂灯',aka:'掌灯照路·引魂归位',type:'引魂之术',emoji:'🏮',attrs:{法器:'油灯·铜铃',要诀:'灯不灭魂不迷',配合:'招魂幡',用途:'引路·照阴途'},desc:'以一盏不灭的油灯为引，配合铜铃招魂幡，为迷途或滞留的亡魂照亮归路、引其归位超度。灯若灭，则魂迷路、事败，故最忌风吹。',tags:['引魂灯','照路','超度','铜铃']},
+{id:'s6',name:'七星锁魂阵',aka:'七灯锁位·困锁魂魄',type:'困锁之术',emoji:'✴️',attrs:{布置:'按北斗七位布灯/桩',功效:'锁魂不使逃逸',配合:'桃木桩·符',用途:'困妖·留证'},desc:'按北斗七星之位布下七灯或七桩，结成锁魂之阵，将邪祟魂魄困于阵中不得逃逸，便于审问、超度或镇压。是困字诀的上乘布置。',tags:['七星','锁魂','北斗','困妖']},
+{id:'s7',name:'起坟下葬',aka:'堪舆落穴·安先人骨',type:'风水葬仪',emoji:'⚰️',attrs:{要诀:'寻龙点穴·避冲煞',法器:'罗盘',配合:'镇煞·引魂',用途:'安坟·荫后'},desc:'阴阳先生的本分活计。以罗盘寻龙点穴，避开水路冲煞，择吉时下葬安先人骨，既安亡者亦荫后人。葬得不对，便引出尸变、家败，故最考功夫。',tags:['起坟','下葬','点穴','风水']},
+{id:'s8',name:'点穴',aka:'格龙立向·定宅基吉凶',type:'风水之术',emoji:'📍',attrs:{法器:'罗盘',要诀:'藏风聚气得水为上',用途:'选宅·定穴',配合:'镇煞'},desc:'以罗盘格龙立向，于山形水势间觅藏风聚气之吉穴，定宅基、墓穴的向背吉凶。一点之差，福祸立判，是阴阳先生点选宅邸的本事。',tags:['点穴','罗盘','藏风聚气','吉凶']},
+{id:'s9',name:'收魂',aka:'召回离体之魂·救活人',type:'疗魂之术',emoji:'🫧',attrs:{用于:'惊魂·失魂·病危',法器:'招魂幡·铜铃·灯',配合:'过阴查因',用途:'救人度命'},desc:'人受惊、遇邪而魂离体，便需以招魂幡铜铃引魂灯将游魂召回附体，救回性命。常需先过阴查明失魂之因，再施收魂，是救人度命的直接手段。',tags:['收魂','招魂','救活人','过阴']},
+{id:'s10',name:'立堂口',aka:'设坛请神·安奉香火',type:'请神之术',emoji:'🏯',attrs:{布置:'设坛·供品·讳字',目的:'请神护持·通灵',配合:'焚香·符印',用途:'镇宅·问神'},desc:'于家中或案前设坛、供香火、书讳字，安奉护法香火、请神护持或通灵问事。立得稳，则邪祟不敢近；立不稳，反招祸端。是阴阳先生安身立命的根基。',tags:['立堂口','设坛','请神','香火']},
+{id:'s11',name:'驱邪',aka:'逐祟出门·清宅净室',type:'驱逐之术',emoji:'🚪',attrs:{手段:'符·铃·米·咒',要诀:'先礼后兵断其路',配合:'镇煞',用途:'清宅·护人'},desc:'家中闹祟，先以符米铃咒先礼后兵逼邪祟现形离户，再断其归路、加以镇煞，将不干净的东西逐出门外。是民间最常见的驱鬼全套。',tags:['驱邪','逐祟','清宅','咒']},
+{id:'s12',name:'相术断生死',aka:'观人面相气色·断寿数',type:'相术',emoji:'🔮',attrs:{用于:'断人吉凶寿夭',要诀:'观气色·察印堂',配合:'六爻占卜',用途:'道天机·避祸'},desc:'观人之面相气色、印堂明暗，断其吉凶寿夭；辅以六爻占卜印证。阴阳先生断生死、道天机的本事，既用于避祸，也常在点破天机时惹来因果。',tags:['相术','断生死','气色','道天机']},
+{id:'s13',name:'湘西赶尸',aka:'秘法驱尸·夜行归乡',type:'巫傩异术',emoji:'🚶',attrs:{地域:'湘西',手段:'符·铃·咒驭尸',要诀:'昼伏夜行避阳',用途:'送尸还乡'},desc:'湘西巫傩一脉的异术。以符铃咒法驭使尸体自行赶路，昼伏夜行，将客死异乡的尸身送归故乡安葬。书中多桩湘西怪谈皆与此术及养蛊相连。',tags:['赶尸','湘西','巫傩','驭尸']},
+{id:'s14',name:'放蛊·解蛊',aka:'虫蛊役人·以蛊破蛊',type:'巫蛊之术',emoji:'🐛',attrs:{地域:'湘西·西南',手段:'虫毒·蛊降',破解:'以蛊破蛊·请蛊婆',用途:'害人·救人'},desc:'湘西一脉以虫豢蛊，可役人、可害人于无形。解蛊亦须懂蛊道，常以以蛊破蛊或求得养蛊人解开。二狗数度对阵蛊毒，皆赖此道破局。',tags:['放蛊','解蛊','虫毒','湘西']},
+{id:'s15',name:'过阴曹申冤',aka:'入地府·改判续命',type:'阴司之术',emoji:'⚖️',attrs:{步骤:'过阴→见判官→陈情',风险:'触怒阴司',配合:'生死簿·阎罗',用途:'申冤·续命'},desc:'为含冤而死的苦主，阴阳先生过阴入地府，面见判官乃至阎罗陈情申冤、改判或为其续命。是过阴曹、救人度命的极致用法，稍有不慎便触怒阴司。',tags:['过阴曹','申冤','续命','判官']},{id:'s16',name:'踏罡步斗',aka:'禹步·步罡风',type:'步罡之术',emoji:'👣',attrs:{修习:'阴阳先生·道士',要诀:'依星斗方位踏步',配合:'书符·请神',用途:'沟通神明'},desc:'依星斗方位踏步的禹步，步行罡风、沟通神明，是书符、请神、布阵前的起手功夫，步错则法不灵。',tags:['踏罡','禹步','步斗','起手']},{id:'s17',name:'请神上身',aka:'扶乩·神附',type:'请神之术',emoji:'🙇',attrs:{修习:'道士·香童',风险:'神不附反招邪侵',配合:'法坛·符',用途:'借神力斩妖'},desc:'焚符念咒请神明或祖师附身，借神力斩妖镇煞。风险在神不附、反招邪侵，须功底深厚者方敢行。',tags:['请神','附身','借力','风险']},{id:'s18',name:'圆光术',aka:'镜水显像·查寻',type:'显像之术',emoji:'🔆',attrs:{媒介:'镜或清水',用途:'显像亡魂·寻人',配合:'过阴',用法:'运法显像'},desc:'以镜或水为媒介，运法使亡魂、异象现于其上，用以查寻失踪之人、亡魂所在，是过阴之外的又一种探视法。',tags:['圆光','显像','查寻','镜水']},{id:'s19',name:'喊魂',aka:'叫魂·呼名引归',type:'疗魂之术',emoji:'📣',attrs:{用于:'幼童受惊失魂',做法:'沿路呼名·衣兜引',配合:'收魂',用途:'救失魂'},desc:'幼童受惊失魂，家人沿路呼名唤魂、以衣兜引归，是民间最朴素的收魂法，二狗亦常施此法救孩童。',tags:['喊魂','叫魂','收魂','幼童']},{id:'s20',name:'超度',aka:'往生·度亡',type:'疗魂之术',emoji:'🕊️',attrs:{用于:'亡魂·厉鬼',做法:'诵经·施食·焚往生钱',配合:'引魂灯',用途:'了结冤魂'},desc:'诵经施食、焚化往生钱，引度亡魂脱离苦趣、往生善道，是了结厉鬼冤魂的根本，亦为阴阳先生的慈悲一面。',tags:['超度','往生','诵经','了结']},{id:'s21',name:'安龙谢土',aka:'安五方龙神·酬土府',type:'风水斋醮',emoji:'🐉',attrs:{用于:'动土·下葬之后',做法:'安镇五方·酬谢土府',配合:'镇煞',用途:'免惊土煞'},desc:'动土之后安镇五方龙神、酬谢土府，免惊动土煞招灾，是起造、下葬后必行的收尾法事，亦护一方平安。',tags:['安龙','谢土','土煞','动土']},{id:'s22',name:'和合术',aka:'撮合姻缘·和解',type:'姻缘之术',emoji:'💞',attrs:{用于:'姻缘乖离·人际',做法:'和合二仙·红线',配合:'红线',用途:'撮合·和解'},desc:'以和合二仙、红线姻缘法撮合姻缘、化解夫妻乖离，亦用于和解人际，是“和”字诀的软法，与镇煞之硬遥相呼应。',tags:['和合','姻缘','红线','和解']},{id:'s23',name:'鲁班厌胜',aka:'工匠秘术·镇或祸宅',type:'镇宅异术',emoji:'🪚',attrs:{用于:'宅基梁椽',做法:'暗藏物事于梁',配合:'镇煞·寻物',用途:'镇宅或祸宅'},desc:'源自工匠的厌胜法，暗藏物事于梁椽以镇或祸宅。二狗查凶宅时常须寻出其中的厌胜之物，化解其祟。',tags:['鲁班','厌胜','镇宅','梁椽']},{id:'s24',name:'开光点眼',aka:'加持·赋灵',type:'加持之术',emoji:'✨',attrs:{用于:'神像·法器',做法:'朱砂笔点眼',配合:'法坛·符',用途:'赋灵生效'},desc:'以朱砂笔点开神像法器之“眼”，赋其灵性、请神入驻，使镇物真正生效，是诸多法事收尾的“点睛”一笔。',tags:['开光','点眼','加持','灵性']},{id:'s25',name:'种生基',aka:'借寿·改运',type:'延寿异术',emoji:'🌱',attrs:{用于:'延寿·改运',做法:'代身埋灵地',配合:'风水·阴德',用途:'借龙气'},desc:'以生人衣物发甲等代身埋于灵地，借风水龙气延寿改运，是阴阳先生秘传的“借寿”之法，亦涉阴德因果。',tags:['生基','借寿','延寿','阴德']},{id:'s26',name:'还阴债',aka:'受生债·补运',type:'阴司之术',emoji:'💰',attrs:{用于:'运滞·病厄',做法:'焚金银经忏',配合:'过阴查簿',用途:'补运解厄'},desc:'据受生簿所欠阴债，焚化相应金银经忏以还清，解运势阻滞、病厄缠身，是道天机后常行的补运之法。',tags:['还阴债','受生','补运','焚化']},{id:'s27',name:'打醮',aka:'斋醮·禳灾',type:'斋醮之术',emoji:'🙏',attrs:{用于:'大祟·祈晴祷雨',做法:'设坛建醮·礼神',配合:'法坛·超度',用途:'禳灾度亡'},desc:'设坛建醮、礼神谢天的大规模法事，祈晴祷雨、禳灾度亡。一村逢大祟，常请先生打醮以安四方。',tags:['打醮','斋醮','禳灾','礼神']},{id:'s28',name:'出马立堂',aka:'供仙家·立堂口办事',type:'请神之术',emoji:'🧿',attrs:{修习:'出马弟子',做法:'供胡黄常柳·立堂口',配合:'请神上身',用途:'借仙家力'},desc:'供奉胡黄常柳等仙家、立堂口请其附体办事的法门。与阴阳先生请神上身异曲同工，是北地通灵的主流一路。',tags:['出马','立堂','仙家','附体']},{id:'s29',name:'跳神放阴',aka:'萨满击鼓·放阴通灵',type:'巫傩异术',emoji:'🥁',attrs:{修习:'萨满',做法:'击鼓·歌舞·请神',配合:'请神上身',用途:'通天地·问亡'},desc:'萨满击鼓歌舞、放阴请神的通灵之术，可问亡、治病、通天地。二狗北行遇怪，常借萨满鼓声沟通阴阳。',tags:['跳神','萨满','放阴','通灵']},{id:'s30',name:'端公庆坛',aka:'西南傩巫·庆坛放阴',type:'巫傩异术',emoji:'🎭',attrs:{修习:'端公',做法:'庆坛·跳端公·面具',配合:'放蛊·解蛊',用途:'驱疫·安村'},desc:'西南端公庆坛、跳端公、戴面具放阴驱疫的法门，与湘西巫蛊相接。二狗入苗疆多赖端公之术安村通阴。',tags:['端公','庆坛','傩','驱疫']},{id:'s31',name:'望气',aka:'观地气人气·辨吉凶',type:'相术',emoji:'👁️',attrs:{用于:'辨地脉·察人气色',要诀:'观山形水势之气',配合:'点穴·相术',用途:'断风水·知祸福'},desc:'观望地脉山势与人之气色，辨吉凶祸福、断风水气运。是点穴、相术之上的总纲，二狗行前多先望气定方向。',tags:['望气','观气','风水','祸福']},{id:'s32',name:'奇门遁甲',aka:'布局趋吉·遁甲护身',type:'占卜法器',emoji:'🧭',attrs:{用于:'择方·布局·避险',要诀:'遁甲九宫·八门',配合:'罗盘·六爻',用途:'趋吉避凶'},desc:'以遁甲九宫、八门布局趋吉避凶的术数，择方位、定行止、护身避险。阴阳先生道天机、断行止的深层依凭。',tags:['奇门','遁甲','布局','趋吉']},{id:'s33',name:'风水择日',aka:'择吉日·动土下葬',type:'风水之术',emoji:'📅',attrs:{用于:'动土·下葬·立向',要诀:'避凶煞·选黄道',配合:'点穴·安龙谢土',用途:'择吉避祸'},desc:'为动土、下葬、立向择黄道吉日、避凶煞冲克的法度。葬得吉日、避得凶时，是阴阳先生安先人荫后人的关键。',tags:['择日','黄道','动土','下葬']},{id:'s34',name:'禳星拜斗',aka:'拜北斗·禳灾延寿',type:'斋醮之术',emoji:'✨',attrs:{用于:'禳灾·延寿·解厄',做法:'拜斗·诵经·燃灯',配合:'打醮·续命灯',用途:'禳星解厄'},desc:'礼拜北斗、燃灯诵经以禳灾延寿、解星厄的法事。与打醮、续命灯相承，是救人度命、改运解厄的上乘斋醮。',tags:['禳星','拜斗','延寿','禳灾']},{id:'s35',name:'续命灯',aka:'燃灯续阳寿·添灯命',type:'阴司之术',emoji:'🕯️',attrs:{用于:'阳寿将尽者',做法:'燃灯·过阴求判',配合:'过阴曹申冤',用途:'续命延寿'},desc:'为阳寿将尽者燃灯续命，辅以过阴求判官改簿。灯明则命续，灯灭则人亡，是过阴曹申冤救人的极致用法。',tags:['续命灯','燃灯','续命','阳寿']},{id:'s36',name:'观落阴',aka:'入阴问亡·查前因',type:'阴司之术',emoji:'🌒',attrs:{修习:'阴阳先生·端公',做法:'闭目出神·入阴问亡',配合:'过阴·收魂',用途:'问亡·查因'},desc:'闭目出神下入阴间、向亡魂当面问话查前因的术，与过阴相近而更重“问”。二狗查冤魂执念、了结厉鬼多赖此。',tags:['观落阴','入阴','问亡','查因']},{id:'s37',name:'收惊',aka:'收小儿惊魂·安魄',type:'疗魂之术',emoji:'🫧',attrs:{用于:'幼童惊吓失魄',做法:'米碗·衣物引',配合:'喊魂·收魂',用途:'安魄定神'},desc:'幼童受惊、魄不守舍时的收魂法，以米碗、衣物引魄归体，与喊魂、收魂一脉。二狗救孩童最常用此软法。',tags:['收惊','安魄','幼童','惊吓']},{id:'s38',name:'立筷问神',aka:'筷立碗中·问亡答疑',type:'请神之术',emoji:'🥢',attrs:{用于:'问亡·决疑难',做法:'筷立水碗呼名',配合:'收魂·圆光',用途:'问亡·问事'},desc:'以竹筷立于水碗中、呼亡者名问事的民间法，筷立则亡至、可问前因。是百姓与阴阳先生皆用的简便问神法。',tags:['立筷','问神','问亡','水碗']},{id:'s39',name:'镇宅符法',aka:'贴符安家·镇宅基',type:'符箓之术',emoji:'📜',attrs:{材料:'镇宅符·朱砂',要诀:'门楣梁下四角贴',配合:'门神·石敢当',用途:'安家镇宅'},desc:'以镇宅符贴于门楣梁下四角、安住一家宅基气场的符法，与门神、石敢当呼应，使邪祟不得入门安居。',tags:['镇宅符法','贴符','安家','符箓']},{id:'s40',name:'护身符法',aka:'佩符避祟·随身护',type:'符箓之术',emoji:'🧧',attrs:{材料:'护身符·朱砂',要诀:'开光后随身',配合:'红线·长命锁',用途:'避小祟·保平安'},desc:'以开光护身符随身佩戴、避小祟保平安的符法，是百姓最常请、阴阳先生最常画的便宜法，与红线长命锁并用。',tags:['护身符法','佩符','避祟','平安']},{id:'s41',name:'和合符法',aka:'书符撮合·和解',type:'符箓之术',emoji:'💞',attrs:{材料:'和合符·红线',要诀:'书讳焚或佩',配合:'和合术·红线',用途:'姻缘·和解'},desc:'书化和合符、配合红线姻缘法以撮合姻缘、和解乖离的符法，是“和”字诀的符面功夫，与镇煞之硬遥相呼应。',tags:['和合符法','书符','姻缘','和解']},{id:'s42',name:'退煞符法',aka:'焚符退煞·稳阵脚',type:'符箓之术',emoji:'⚔️',attrs:{材料:'退煞符·朱砂',要诀:'焚化或张贴',配合:'墨斗·镇魂钉',用途:'退凶煞·稳阵'},desc:'以退煞符焚化或张贴、退散凶煞稳阵脚的符法，是镇煞之术的软先手，遇风水破局、起尸前兆先退为敬。',tags:['退煞符法','退煞','焚符','稳阵']},{id:'s43',name:'寻龙',aka:'觅龙脉·察来去',type:'风水之术',emoji:'🐉',attrs:{法器:'罗盘',要诀:'寻祖山·辨行止',配合:'点穴·察砂',用途:'觅吉穴来龙'},desc:'以罗盘寻山势祖脉、辨龙脉行止的功夫，是点穴觅吉穴的根本第一步。龙真穴的，方得藏风聚气荫后人。',tags:['寻龙','龙脉','祖山','点穴']},{id:'s44',name:'察砂看水',aka:'观砂水·定向背',type:'风水之术',emoji:'💧',attrs:{法器:'罗盘',要诀:'砂环水抱得水为上',配合:'寻龙·立向',用途:'定穴场吉凶'},desc:'观察穴场四周之砂（山丘）与水势朝抱，定其向背吉凶的功夫。砂环水抱、得水为上，是藏风聚气之要。',tags:['察砂','看水','砂水','向背']},{id:'s45',name:'立向定穴',aka:'格龙立向·落穴安骨',type:'风水之术',emoji:'📍',attrs:{法器:'罗盘',要诀:'向首乘气·避冲煞',配合:'寻龙·点穴',用途:'落穴安先人'},desc:'格龙立向、于砂水间落定穴眼、安先人骨的功夫，向首乘气、避开水路冲煞，一点之差福祸立判。',tags:['立向','定穴','落穴','乘气']},{id:'s46',name:'纸人术',aka:'扎纸引魂·或纸物作祟',type:'异术',emoji:'🧻',attrs:{用于:'引魂·替身·作祟',做法:'扎纸人赋气',配合:'纸扎匠·超度',用途:'引魂·替灾'},desc:'以纸扎人赋气引魂、或作替身挡灾的异术，纸物沾阴亦会成精作祟。二狗查纸人怪事，须辨其为人用或自作祟。',tags:['纸人术','扎纸','引魂','替身']},{id:'s47',name:'五鬼运财',aka:'役五鬼·搬运求财',type:'异术',emoji:'🪙',attrs:{用于:'求财·搬运',做法:'役使五方鬼',风险:'损阴德·反噬',用途:'聚财·移物'},desc:'役使五方鬼魅搬运求财的异术，来得快却损阴德、易遭反噬。二狗多警人勿贪此道，邪财终有报。',tags:['五鬼运财','役鬼','求财','阴德']},{id:'s48',name:'拘魂锁魄',aka:'拘三魂七魄·留证审问',type:'困锁之术',emoji:'🔗',attrs:{用于:'强祟·厉鬼',做法:'符锁·灯阵并施',配合:'七星锁魂阵',用途:'拘魄·审问'},desc:'拘住三魂七魄、与七星锁魂阵并施以留证审问的困锁之法，专对强祟厉鬼，锁其魄方得问清冤由、再施超度。',tags:['拘魂','锁魄','三魂七魄','困锁']}],scenes:[
+{id:'sc1',name:'陈家镇',aka:'二狗故里·故事起点',emoji:'🏚️',attrs:{性质:'江南集镇',关联:'陈国栋(烂脚瘸)',作用:'衣钵之源'},desc:'二狗的家乡，陈姓聚族而居的江南集镇。祖父陈国栋在此做了一辈子风水先生，二狗自幼于此学得阴阳本事。书中开篇陈家烂脚瘸即由此地起笔，是整部怪谈的根。',tags:['陈家镇','故乡','陈国栋','起点']},
+{id:'sc2',name:'湘西大山',aka:'赶尸放蛊之乡',emoji:'⛰️',attrs:{地域:'湖南西部',特征:'群山封闭积阴',关联:'蛊婆·赶尸·香娘子',作用:'多桩怪谈发生地'},desc:'群山环绕、道路险阻，山势封闭而积阴成疾、怨气不散，生出赶尸、放蛊等怪力乱神之事。书中多桩湘西灵异——藤上老村大葬、蛊毒缠身——皆发生于此。',tags:['湘西','赶尸','放蛊','积阴']},
+{id:'sc3',name:'义庄',aka:'停棺待葬之所',emoji:'⚰️',attrs:{性质:'停放灵柩之处',风险:'起尸高发地',关联:'镇煞·黑驴蹄子',作用:'镇压现场'},desc:'停放待葬灵柩的庄院，阴气极重，最易因镇煞失当而起尸。二狗在此常需以墨斗线、黑驴蹄子、镇魂钉重新镇压，是坟葬题材里最凶险的舞台之一。',tags:['义庄','停棺','起尸','镇压']},
+{id:'sc4',name:'阴间地府',aka:'过阴之所·森罗殿',emoji:'🕳️',attrs:{入口:'过阴或临终',机构:'森罗殿·判官·阎罗',关联:'过阴曹申冤',作用:'查生死簿'},desc:'阴阳先生过阴所至的世界，有森罗殿、判官执生死簿、阎罗坐镇十殿。二狗多次下入地府查亡魂、陈冤情、求续命，是过阴曹本事的主场。',tags:['地府','森罗殿','判官','过阴']},
+{id:'sc5',name:'鬼市',aka:'阴阳之交的集市',emoji:'🏮',attrs:{开市:'子时·阴阳交界',买卖:'阴物·法器·消息',风险:'以魂易货',作用:'淘法器听门道'},desc:'开在子时、阴阳交界之处的集市，活人过阴或阴魂可于此交易阴物、法器与消息，甚至以魂易货。二狗常来此淘换法器、打探门道，却也需防被阴物算计。',tags:['鬼市','子时','阴物','交易']},
+{id:'sc6',name:'龙虎山',aka:'正一道祖庭·张天师道场',emoji:'⛩️',attrs:{门派:'正一道',关联:'张天师·符箓雷法',作用:'正道靠山'},desc:'正一道祖庭，张天师一脉的道场。符箓雷法、驱邪斩妖的正统源头，是民间阴阳先生心目中的正道标杆，诸多大案终须仰仗龙虎山之力。',tags:['龙虎山','正一道','张天师','符箓']},
+{id:'sc7',name:'白雾村',aka:'终年雾锁的诡异山村',emoji:'🌫️',attrs:{特征:'白雾不散·怪事频发',关联的:'水鬼·冤魂·邪俗',作用:'封闭怪谈舞台'},desc:'一座终年白雾不散的山村，雾里藏着水鬼、冤魂与怪异村俗。封闭的环境让邪祟与旧俗盘根错节，是二狗探查村中邪事的典型舞台。',tags:['白雾村','白雾','水鬼','村俗']},
+{id:'sc8',name:'老宅·凶宅',aka:'风水破败之地',emoji:'🏠',attrs:{特征:'风水破局·阴气缠宅',关联:'镇煞·八卦镜·五帝钱',作用:'清宅驱邪'},desc:'因风水破局、曾死过人或镇物失效而阴气缠身的宅院。二狗需以罗盘点明煞方，挂八卦镜、悬五帝钱、行驱邪镇煞，将不干净的东西清出门去。',tags:['凶宅','风水破','八卦镜','清宅']},
+{id:'sc9',name:'乱葬岗',aka:'无主孤坟·野鬼丛生',emoji:'🪦',attrs:{性质:'荒野义冢',风险:'野鬼·尸变',关联:'收魂·超度',作用:'安野鬼'},desc:'荒野间无主孤坟聚集之地，野鬼游荡、尸骨易变。二狗常来此收魂超度、安顿孤魂，免其化为厉鬼为祸乡里，是救人度命的延伸。',tags:['乱葬岗','孤坟','野鬼','超度']},
+{id:'sc10',name:'玄堂',aka:'红姐的法器香火店',emoji:'🏪',attrs:{主人:'红姐',营生:'法器·符纸·香火',作用:'二狗的人脉据点'},desc:'红姐经营的小店，专售阴阳法器、黄符香火，亦是同行互通消息的据点。二狗缺法器、问门道，多来此与红姐周旋，是书中难得的人间烟火处。',tags:['玄堂','红姐','法器店','据点']},
+{id:'sc11',name:'黄泉路',aka:'阴阳间的归途',emoji:'🛤️',attrs:{位置:'阳世与地府之间',特征:'引魂灯照·不可回头',关联:'过阴·引魂灯',作用:'魂归之所'},desc:'阳世通往阴间地府的归途，唯引魂灯可照。过阴或亡魂赴阴皆行此路，最忌中途回头、灯灭迷路。是过阴旅程里意象最鲜明的段落。',tags:['黄泉路','引魂灯','不回头','归途']},
+{id:'sc12',name:'奈何桥·望乡台',aka:'地府关口·饮汤忘川',emoji:'🌉',attrs:{位置:'地府关口',关联:'孟婆·忘川',作用:'亡魂了结处',备注:'民间传说元素'},desc:'地府关口的意象：亡魂过奈何桥、登望乡台最后一眼阳世，饮孟婆汤忘却前尘。书中借过阴之笔带出，是阴阳有界主题的具象落点。',tags:['奈何桥','望乡台','孟婆','忘川']},{id:'sc13',name:'城隍庙',aka:'阴官衙署·阴阳交会',emoji:'🏛️',attrs:{性质:'供奉城隍的庙宇',关联:'城隍爷·清宅',作用:'过阴交涉·约束野鬼'},desc:'供奉城隍的庙宇，亦是阴间在阳世的衙署。二狗过阴常与本地城隍交涉，清宅亦求其约束辖下野鬼，是阴阳交会的节点。',tags:['城隍庙','阴衙','阴阳交会','清宅']},{id:'sc14',name:'土地庙',aka:'一方小庙·问讯之所',emoji:'🛕',attrs:{性质:'田间地头小庙',关联:'土地公',作用:'焚香问讯本地龙脉'},desc:'田间地头的小庙，供土地山神。二狗点穴查事常来此焚香问讯本地龙脉与孤坟，是乡野问路的起点。',tags:['土地庙','山神庙','问讯','龙脉']},{id:'sc15',name:'古墓',aka:'千年阴宅·藏煞聚气',emoji:'🏺',attrs:{性质:'深埋地下的墓室',风险:'起尸·招祟',关联:'迁葬·镇煞',作用:'坟葬险地'},desc:'深埋地下的古墓，藏风聚气亦藏千年阴煞，盗掘或迁葬最易起尸招祟，是坟葬题材里最考验功夫的险地。',tags:['古墓','阴宅','藏煞','迁葬']},{id:'sc16',name:'老槐神木',aka:'村口聚阴之树',emoji:'🌲',attrs:{特征:'千年老槐·村民奉为神',关联:'柳树精类·聚阴',作用:'怪事祟源'},desc:'村口千年老槐，村民奉为神木亦聚阴成精，诸多怪事源于此树。二狗须断其根、镇其灵，方绝村中后患。',tags:['老槐','神木','聚阴','村口']},{id:'sc17',name:'河神庙',aka:'水煞祠庙·祀水神',emoji:'🌊',attrs:{性质:'临水祠庙',关联:'水鬼·水患',作用:'祭煞安流'},desc:'临水而建的祠庙，祀河神龙王。水鬼、水患、溺亡之事多与此相关，二狗常来此祭煞安流、安抚水中亡魂。',tags:['河神庙','龙王','水煞','溺亡']},{id:'sc18',name:'苗寨',aka:'边地村寨·巫蛊之乡',emoji:'🏘️',attrs:{地域:'西南边地',特征:'巫蛊·傩仪盛行',关联:'蛊婆·赶尸',作用:'多桩怪谈发生地'},desc:'西南边地的苗族村寨，巫蛊、傩仪盛行，放蛊解蛊、赶尸之术多出于此一带山野，是书中异域风情的一脉。',tags:['苗寨','巫蛊','傩仪','边地']},{id:'sc19',name:'祠堂',aka:'族裔根本·荫庇之所',emoji:'🏰',attrs:{性质:'祭祀祖先之所',关联:'祖坟风水·祖先冤债',作用:'查族中怪事'},desc:'一族祭祀祖先的祠堂，祖荫所系，亦可能因祖坟风水、祖先冤债而牵动全族祸福。二狗常入祠查族中怪事。',tags:['祠堂','宗庙','祖荫','族运']},{id:'sc20',name:'古井',aka:'幽深通阴·藏秽之所',emoji:'🔲',attrs:{性质:'深不见底的老井',关联:'投井冤魂·镇煞物',作用:'封井镇煞'},desc:'深不见底的老井，民间视为通阴之口，常有投井冤魂、镇于井底的煞物。二狗封井镇煞多在此处下手。',tags:['古井','通阴','冤魂','封井']},{id:'sc21',name:'鬼戏台',aka:'夜半开戏·阴人看座',emoji:'🎪',attrs:{性质:'村中戏台',传说:'夜半阴人看戏',关联:'镇魂·娱神',作用:'戏台下镇魂'},desc:'村中戏台，逢节庆唱戏娱神，亦传说夜半有阴人自来看戏，戏台之下常镇着不愿散的魂，二狗多来此安魂。',tags:['戏台','鬼戏','娱神','镇魂']},{id:'sc22',name:'阴婚喜堂',aka:'阳人娶阴亲之地',emoji:'💒',attrs:{性质:'为冥婚布置的喜堂',关联:'冥婚新娘·纸人',作用:'破契安魂'},desc:'为冥婚布置的喜堂，红烛纸人、阴阳两契，活人陷此多遭阴亲缠磨。二狗须破契、安双方之魂以解救。',tags:['阴婚','喜堂','纸人','冥契']},{id:'sc23',name:'棺材铺',aka:'寿材作坊·阴物据点',emoji:'⚰️',attrs:{性质:'制售棺木之处',关联:'下葬·起尸',作用:'探棺中异',立场:'人间烟火'},desc:'制售棺木寿材的铺子，阴阳先生起坟下葬的必经之处，亦常在此察觉棺中异状、起尸前兆。是书中人间与阴间的交接点。',tags:['棺材铺','寿材','下葬','起尸']},{id:'sc24',name:'纸扎铺',aka:'扎纸活·纸物成精',emoji:'🧻',attrs:{性质:'扎纸人纸马之处',关联:'纸扎匠·纸人术',作用:'纸物作祟源'},desc:'扎纸人纸马、童男童女的铺子，所扎纸物沾了阴气便成精作祟。二狗查纸人怪事，多自纸扎铺追起。',tags:['纸扎铺','纸人','扎活','作祟']},{id:'sc25',name:'茶楼酒肆',aka:'江湖消息集散地',emoji:'🍵',attrs:{性质:'市井茶馆酒楼',关联:'阴阳先生·苦主',作用:'听门道·接活'},desc:'市井间听消息、接活计的茶楼酒肆。阴阳先生多在此听怪谈门道、遇苦主求助，是书中难得的人间烟火与情报场。',tags:['茶楼','酒肆','消息','接活']},{id:'sc26',name:'药铺',aka:'草药符药·疗疾所',emoji:'💊',attrs:{性质:'坐堂问诊之处',关联:'药铺掌柜·符药',作用:'疗疾拔毒'},desc:'坐堂问诊、售草药符药的铺子，阴阳先生疗疾拔毒、合符药多赖于此。医道与阴阳术在此交汇。',tags:['药铺','草药','符药','疗疾']},{id:'sc27',name:'山神庙',aka:'祀山神·问山精',emoji:'⛰️',attrs:{性质:'山间小庙',关联:'山魈·山精·点穴',作用:'问山问路'},desc:'山间祀山神的小庙，二狗入深山点穴、遇山魈山精，常先向山神焚香问讯，是深山行路的护身据点。',tags:['山神庙','山神','山精','问路']},{id:'sc28',name:'瘟神庙',aka:'祀瘟神·禳疫之所',emoji:'🤒',attrs:{性质:'祀瘟神之庙',关联:'瘟疫·五毒钱',作用:'禳瘟安民'},desc:'祀瘟神的小庙，逢瘟疫怪事、虫毒蔓延，二狗多来此禳瘟、配合五毒钱符水安一方百姓。',tags:['瘟神庙','瘟神','禳瘟','瘟疫']},{id:'sc29',name:'破庙古寺',aka:'野鬼栖身·香火断绝',emoji:'🏚️',attrs:{性质:'荒废寺庙',风险:'野鬼·精怪盘踞',关联:'收魂·超度',作用:'安野鬼'},desc:'香火断绝的荒废寺庙，最易成野鬼精怪盘踞之所。二狗途经常入内收魂超度、清退占据，免其害及乡里。',tags:['破庙','古寺','野鬼','盘踞']},{id:'sc30',name:'尼姑庵',aka:'女众修行·冤女魂',emoji:'🛕',attrs:{性质:'尼众修行之所',关联:'产厄·望门寡·冤女魂',作用:'了女魂冤'},desc:'尼众修行之所，亦多收留遭厄女子、了结冤女魂。二狗救产厄、望门寡，常借尼庵安魂超度。',tags:['尼姑庵','女众','冤女魂','超度']},{id:'sc31',name:'私塾书院',aka:'蒙学之所·冤师魂',emoji:'🏫',attrs:{性质:'旧时学堂',关联:'含冤塾师·文鬼',作用:'查文鬼冤'},desc:'旧时蒙学学堂，偶有含冤而亡的塾师化作文鬼盘桓。二狗查族中、村中怪事，亦入书院了结文鬼之冤。',tags:['私塾','书院','文鬼','冤师']},{id:'sc32',name:'码头渡口',aka:'水路交界·水鬼引渡',emoji:'⚓',attrs:{性质:'河渡之处',关联:'水鬼·船工·溺亡',作用:'查水煞'},desc:'水路交界的码头渡口，水鬼索替、船工亲见怪象之处。二狗查水煞、超度溺亡，多自渡口下水。',tags:['码头','渡口','水鬼','水路']},{id:'sc33',name:'溶洞天坑',aka:'地底积阴·绝地',emoji:'🕳️',attrs:{性质:'地下溶洞天坑',风险:'积阴成煞·精怪巢',关联:'点穴·镇煞',作用:'探阴巢'},desc:'深山地底溶洞天坑，积阴成煞、常为精怪巢穴。二狗探阴巢、点奇穴，多入此等绝地，凶险异常。',tags:['溶洞','天坑','积阴','绝地']},{id:'sc34',name:'原始老林',aka:'深山精怪·人迹罕至',emoji:'🌲',attrs:{性质:'未开化老林',关联:'山魈·狐仙·湘西',作用:'精怪舞台'},desc:'人迹罕至的原始老林，山魈狐仙、湘西精怪出没其间，是诸多深山怪谈的发生地，二狗探奇于此最险。',tags:['老林','深山','精怪','湘西']},{id:'sc35',name:'无人荒村',aka:'举村遭祟·空村',emoji:'🏚️',attrs:{性质:'废弃空村',特征:'全村遭祟而空',关联:'瘟·煞·冤',作用:'查村厄'},desc:'因全村遭祟而废弃的空村，瘟煞冤气盘结。二狗入空村抽丝剥茧，往往牵出惊天旧案。',tags:['荒村','空村','遭祟','旧案']},{id:'sc36',name:'枯井村',aka:'井煞为患·村井通阴',emoji:'🔲',attrs:{性质:'多古井之村',关联:'古井·投井冤魂',作用:'封井镇煞'},desc:'村中古井密布、井煞为患之地，投井冤魂、镇于井底的煞物作祟。二狗封井镇煞多在此类村落。',tags:['枯井村','古井','井煞','通阴']},{id:'sc37',name:'戏班戏园',aka:'唱鬼戏·阴人看座',emoji:'🎭',attrs:{性质:'戏班流动或戏园',关联:'鬼戏台·镇魂',作用:'戏台安魂'},desc:'走村或驻城的戏班戏园，夜半阴人自来看戏的传说多发于此，戏台之下常镇不愿散的魂。二狗多来此安魂。',tags:['戏班','戏园','鬼戏','安魂']},{id:'sc38',name:'鬼当铺',aka:'以魂当物·阴契交易',emoji:'🏪',attrs:{性质:'阴阳交界的当铺',交易:'以魂当物·阴契',风险:'魂质押难赎',关联:'鬼市',作用:'探阴契'},desc:'开在阴阳交界的当铺，活人竟能以魂质押当物、立阴契交易，赎不回便失魂。二狗查阴契怪事常探此铺。',tags:['鬼当铺','当铺','阴契','以魂当']},{id:'sc39',name:'枉死城',aka:'含冤亡魂所居',emoji:'🏰',attrs:{性质:'阴司城池',居者:'含冤横死之魂',关联:'过阴曹申冤',作用:'查冤魂'},desc:'阴司中专居含冤横死亡魂的城池，怨气冲天。二狗过阴申冤，多入枉死城寻苦主、查其冤由。',tags:['枉死城','冤魂','阴司','申冤']},{id:'sc40',name:'森罗殿各殿',aka:'十殿阎罗·刑罚',emoji:'⚖️',attrs:{性质:'阴司审判之所',机构:'十殿·刑罚',关联:'判官·阎罗',作用:'陈情改判'},desc:'十殿阎罗坐镇的审判刑罚之所，生前罪业于此清算。二狗过阴面陈、求改判续命，终须上达森罗殿。',tags:['森罗殿','十殿','阎罗','刑罚']},{id:'sc41',name:'三岔口',aka:'阴阳交界·岔路',emoji:'🛤️',attrs:{性质:'阴阳交界岔路',特征:'一径阳世一径阴',关联:'过阴·黄泉路',作用:'魂归抉择'},desc:'阴阳交界的岔路口，一径通阳世、一径入阴途，过阴或赴阴者于此抉择。是过阴旅程里意象鲜明的节点。',tags:['三岔口','交界','岔路','阴阳']}],chapters:[
+{num:1,title:'陈家烂脚瘸',brief:'陈二狗自述身世：祖父陈国栋是十里八乡的烂脚瘸风水先生，陈家祖上是大户，至这辈败落，二狗承其衣钵。'},
+{num:2,title:'陈家风水地',brief:'陈家镇祖坟风水有异，烂脚瘸暗中点拨，埋下二狗日后行走阴阳的伏笔。'},
+{num:3,title:'初学阴阳',brief:'二狗随祖父学看风水、画符、镇煞，初识阴阳先生的本事与规矩。'},
+{num:5,title:'夜半敲门声',brief:'邻家夜半有人敲门却空无一人，二狗循糯米足迹查出游魂戏弄。'},
+{num:8,title:'第一桩怪事',brief:'乡里出了邪祟，二狗第一次独自出手，以桃木剑、糯米、镇煞之法了结。'},
+{num:10,title:'路遇拦棺',brief:'出殡途中棺木无故停住，二狗以镇魂钉、黑驴蹄子稳尸，方得顺利下葬。'},
+{num:12,title:'老槐夜语',brief:'村口老槐夜半传出细语，二狗断其聚阴之根，护住一村安宁。'},
+{num:15,title:'过阴初探',brief:'为查一桩冤死案，二狗首次过阴入地府，面见阴差与判官，初尝魂归之险。'},
+{num:17,title:'义庄守夜',brief:'二狗首次替人守义庄，借引魂灯与铜铃压住尸气，初识起尸之险。'},
+{num:19,title:'红衣旧事',brief:'听闻一桩红衣冤魂旧案，二狗记下超度之法，为日后伏笔。'},
+{num:22,title:'玄堂遇红姐',brief:'二狗初入玄堂，结识老板娘红姐，从此多了一处法器与人脉的依靠。'},
+{num:25,title:'桃符镇门',brief:'红姐授二狗书桃符、悬门神之法，自此随身携带镇宅之凭。'},
+{num:27,title:'水边问神',brief:'二狗于河神庙问神，初识水煞与溺亡之由。'},
+{num:30,title:'湘西行',brief:'应人之请赴湘西，初见赶尸、蛊毒与香娘子，山野积阴之事渐次展开。'},
+{num:34,title:'香娘子传话',brief:'湘西香娘子替亡者向活人递话，二狗借其口问出隐情。'},
+{num:37,title:'蛊毒初现',brief:'同行之人莫名虫毒缠身，二狗初探蛊道，知湘西水深。'},
+{num:41,title:'水猴子索命',brief:'深潭水鬼拖人下水觅替身，二狗以超度、断水煞化解，而非一味诛杀。'},
+{num:46,title:'乱葬岗收魂',brief:'荒野孤坟野鬼游荡，二狗收魂超度，免其化为厉鬼。'},
+{num:50,title:'城隍打点',brief:'清宅前二狗先赴城隍庙打点，求城隍约束辖下野鬼。'},
+{num:53,title:'凶宅清宅',brief:'一处风水破局的老宅阴气缠身，二狗点明煞方、挂镜悬钱、驱邪镇煞。'},
+{num:58,title:'鲁班厌胜',brief:'凶宅梁椽暗藏厌胜之物，二狗寻出化解，方知匠人之术亦可祸人。'},
+{num:61,title:'石敢当立',brief:'路冲之宅前立泰山石敢当，挡煞镇邪，二狗习得最古朴的镇物用法。'},
+{num:64,title:'义庄起尸',brief:'停棺的义庄镇煞失效，尸身起跳，二狗以墨斗线、黑驴蹄子、镇魂钉重新镇压。'},
+{num:70,title:'七星锁魂初阵',brief:'遇小祟，二狗初布七星锁魂阵，困住魂魄审问。'},
+{num:74,title:'猫脸老太',brief:'村中夜半现猫脸老妪窃精，二狗以鸡血符镜破其猫鬼之术。'},
+{num:78,title:'青衣冤魂',brief:'缟素青衣女鬼含冤徘徊，二狗查其冤由、了却执念方得超度。'},
+{num:83,title:'画皮迷局',brief:'美人原是画皮厉鬼，二狗以符镜照破本相，救下险些丧命的苦主。'},
+{num:87,title:'旱魃之灾',brief:'连月大旱，二狗掘坟寻得旱魃，焚之而雨降。'},
+{num:90,title:'黄皮子讨封',brief:'荒坟遇黄大仙拦路讨封，一句话错便招来缠磨，二狗以智化解。'},
+{num:95,title:'白仙赐药',brief:'刺猬白仙授以草药偏方，亦警二狗冒犯地仙之祸。'},
+{num:99,title:'常仙之怒',brief:'村民惊扰蛇仙巢穴遭报，二狗调解，敬而远之。'},
+{num:103,title:'鬼市淘宝',brief:'子时入鬼市，以魂易货淘换法器、打探门道，亦防阴物算计。'},
+{num:110,title:'镜中夺魂',brief:'古镜之祟夜半伸手，二狗红布蒙镜、符钉封之。'},
+{num:115,title:'笔仙缠身',brief:'少年请笔仙中邪，二狗收魂送祟，劝止年少妄请灵。'},
+{num:120,title:'杨晴遭难',brief:'女主杨晴数度遭邪祟缠身，二狗相救，二人命运自此相系。'},
+{num:128,title:'冥婚阴契',brief:'杨晴误陷冥婚阴契，二狗破契安魂，救其出阴亲之厄。'},
+{num:135,title:'产厄救度',brief:'邻妇产厄婴魂不散，二狗收魂安胎谢土，祈碧霞元君护佑。'},
+{num:140,title:'守村孤老',brief:'看庙孤老报信村中异动，二狗循线查出一桩旧年冤案。'},
+{num:145,title:'蛊婆放蛊',brief:'湘西蛊婆以虫蛊役人害人，二狗对阵蛊毒，终以蛊道破局。'},
+{num:155,title:'解蛊还魂',brief:'二狗求得蛊婆亲手解蛊，以蛊破蛊，救回垂危之人。'},
+{num:162,title:'苗寨傩仪',brief:'入苗寨观傩仪，二狗于巫风之中悟阴阳与巫傩本出一源。'},
+{num:170,title:'狐仙报恩',brief:'胡三太爷一脉的狐仙，恩怨分明，与二狗结下亦正亦邪的默契。'},
+{num:180,title:'狐仙报恩案',brief:'胡三太爷遣狐孙报昔日之恩，助二狗破一桩迷案。'},
+{num:190,title:'太岁动土',brief:'迁坟误犯太岁，灾祸连连，二狗安镇化解，重定穴眼。'},
+{num:200,title:'七星锁魂',brief:'遇强祟，二狗按北斗布七星锁魂阵，困锁魂魄逐一审问超度。'},
+{num:215,title:'圆光寻人',brief:'二狗运圆光术于清水显像，寻得失踪的孩童下落。'},
+{num:225,title:'喊魂救童',brief:'受惊失魂的幼童，二狗沿路喊魂、衣兜引归，救其性命。'},
+{num:235,title:'还阴债补运',brief:'查得苦主欠受生阴债，二狗焚经忏还清，解其运滞病厄。'},
+{num:240,title:'过阴曹申冤',brief:'为含冤苦主过阴入地府，面陈阎罗改判续命，险触阴司之怒。'},
+{num:255,title:'判官陈情',brief:'过阴面见判官，陈情改判，二狗熟习阴司章程。'},
+{num:270,title:'牛头马面周旋',brief:'勾魂途中与牛头马面周旋，二狗两度从阴差手中抢回将死之人。'},
+{num:285,title:'孟婆缓汤',brief:'桥畔求孟婆缓汤，留苦主一缕记忆以毕申冤。'},
+{num:300,title:'龙虎山问道',brief:'遇正道大案，二狗上龙虎山，借张天师一脉符箓雷法之力斩妖。'},
+{num:330,title:'清风道长同行',brief:'龙虎山支脉清风道长与二狗同行，以清微雷法助其斩妖。'},
+{num:360,title:'五雷号令',brief:'二狗请得五雷号令令牌，拍案召将，雷法初成。'},
+{num:380,title:'打醮安村',brief:'一村逢大祟，二狗设坛打醮、礼神禳灾，安四方。'},
+{num:400,title:'乱葬岗安魂',brief:'荒野孤坟野鬼丛生，二狗收魂超度、安顿孤魂，免其化厉。'},
+{num:430,title:'古墓迁葬',brief:'迁古墓起尸，二狗以墨斗线、镇魂钉重新镇压，平安迁灵。'},
+{num:460,title:'祠堂族运',brief:'一族连遭怪事，二狗入祠查祖坟冤债，正其族运。'},
+{num:490,title:'老槐断根',brief:'村口老槐聚阴成精为祟，二狗断根镇灵，还村清净。'},
+{num:520,title:'白雾村迷雾',brief:'终年白雾的山村怪事频发，水鬼冤魂与怪俗盘根，二狗抽丝剥茧。'},
+{num:540,title:'水鬼超度',brief:'白雾村水鬼索替身，二狗超度断水煞，化去一潭怨气。'},
+{num:580,title:'鬼戏台安魂',brief:'戏台之下镇着不愿散的魂，二狗于台下安魂，止夜半开戏。'},
+{num:610,title:'阴婚喜堂破契',brief:'又遇冥婚喜堂阴契，二狗破契安双方之魂。'},
+{num:640,title:'河神祭煞',brief:'河神庙祭煞安流，二狗安抚水中无数溺亡之魂。'},
+{num:660,title:'阴阳大战',brief:'正邪摊牌的一役，二狗集毕生所学——镇煞、锁魂、过阴——力挽狂澜。'},
+{num:680,title:'群邪并起',brief:'正邪摊牌前夜，群邪并起，二狗连施镇煞锁魂，稳住阵脚。'},
+{num:710,title:'请神上身',brief:'危局中二狗请神上身、借神力力战强祟，险中求胜。'},
+{num:740,title:'种生基借寿',brief:'为救将死之恩人，二狗暗施种生基借寿之法，涉阴德因果。'},
+{num:760,title:'开光点睛',brief:'临阵为新制法器开光点眼，赋灵生效，反败为胜。'},
+{num:780,title:'红姐心事',brief:'玄堂之中，红姐身世与人情纠葛揭开，江湖门道再添一层。'},
+{num:790,title:'玄堂夜话',brief:'玄堂夜话，红姐道出早年身世，二狗方知其江湖来历。'},
+{num:810,title:'鬼市再探',brief:'二狗再入鬼市，以魂易货换得镇阵之宝，备最终一役。'},
+{num:825,title:'城隍请兵',brief:'过阴请得城隍阴兵相助，阴差亦听调遣。'},
+{num:845,title:'东岳上达',brief:'大案上达东岳大帝，二狗借幽冥至尊之威压服群邪。'},
+{num:860,title:'钟馗显圣',brief:'镇宅圣君钟馗显圣助阵，斩尽逃窜之恶鬼。'},
+{num:865,title:'师徒诀别',brief:'烂脚瘸祖父托梦，二狗得最后点拨，坦然赴终局。'},
+{num:869,title:'阴阳事了',brief:'八六九回之终，怪谈尽数了结，二狗功成身退，归于山野人间。'},{num:4,title:'祖训遗书',brief:'二狗翻出祖父遗书，暗藏陈家风水衣钵的规矩与禁忌。'},{num:6,title:'邻村诡葬',brief:'邻村葬礼出怪，二狗初识棺中异状与起尸前兆。'},{num:7,title:'夜路逢煞',brief:'夜行逢煞气拦路，二狗撒糯米、摇铜铃破之。'},{num:9,title:'义塾旧鬼',brief:'村中私塾夜有文鬼诵书，二狗了结塾师旧冤。'},{num:11,title:'桥下浮尸',brief:'桥下浮起无名尸，引出一桩横死冤案。'},{num:13,title:'古槐问神',brief:'二狗于古槐焚香问土地，探出村中祟源。'},{num:14,title:'狐影初现',brief:'荒坟初见狐影，胡三太爷一脉自此入局。'},{num:16,title:'镇中井怪',brief:'镇中古井夜有异声，二狗封井镇煞。'},{num:18,title:'拦路女魂',brief:'途遇拦路女魂讨封，二狗以礼化解。'},{num:20,title:'纸人送信',brief:'纸扎铺纸人夜半送信，牵出纸物作祟。'},{num:21,title:'祠堂异响',brief:'族祠夜有异响，二狗查祖坟冤债。'},{num:23,title:'苗疆来信',brief:'湘西来信求助，二狗再启南行。'},{num:24,title:'夜泊鬼船',brief:'夜泊河面遇鬼船，水鬼引渡现形。'},{num:26,title:'荒坟鬼火',brief:'荒坟鬼火飘摇，二狗循火查野鬼。'},{num:28,title:'水鬼托梦',brief:'水鬼入梦求超度，二狗断水煞。'},{num:29,title:'阴兵借道',brief:'夜半阴兵借道而行，二狗避其锋。'},{num:31,title:'戏台鬼戏',brief:'村中戏台夜半自演，阴人看座。'},{num:32,title:'寡妇哭坟',brief:'望门寡哭坟招阴亲，二狗破冥契。'},{num:33,title:'毒瘴迷林',brief:'深林毒瘴迷人，二狗以雄黄辟之。'},{num:35,title:'蛊婆现身',brief:'湘西蛊婆现身，虫蛊之斗开启。'},{num:36,title:'尸毒蔓延',brief:'同行染尸毒蔓延，二狗寻解药。'},{num:38,title:'香娘引路',brief:'香娘子引路入蛊寨，问出隐情。'},{num:39,title:'落花洞女',brief:'苗疆落花洞女献身洞神，二狗解其厄。'},{num:40,title:'赶尸夜行',brief:'夜随赶尸队伍行，窥巫傩异术。'},{num:42,title:'义庄旧事',brief:'义庄旧年一起尸案，伏笔再起。'},{num:43,title:'尸变前兆',brief:'镇煞失效现尸变前兆，二狗重布防。'},{num:44,title:'墨斗封门',brief:'以墨斗弹线封门断煞路。'},{num:45,title:'黑驴蹄镇',brief:'掷黑驴蹄子镇尸，稳过一夜。'},{num:47,title:'魂归故土',brief:'助游魂归葬故土，了却执念。'},{num:48,title:'孤魂野祭',brief:'乱葬岗野祭孤魂，免其化厉。'},{num:49,title:'路神拦轿',brief:'出殡路神拦轿，二狗安镇化解。'},{num:51,title:'凶宅怪声',brief:'凶宅夜有怪声，二狗点明煞方。'},{num:52,title:'镜中窥影',brief:'古镜窥见旧年凶案，镜中鬼现。'},{num:54,title:'梁上厌胜',brief:'寻出梁上厌胜物，化解匠门祸。'},{num:55,title:'石敢当镇',brief:'路冲立石敢当，挡煞镇宅。'},{num:56,title:'门神退煞',brief:'贴门神退煞，安一家平安。'},{num:57,title:'五帝钱阵',brief:'门楣悬五帝钱阵，化形煞。'},{num:59,title:'槐精迷童',brief:'老槐聚阴迷童，二狗断根。'},{num:60,title:'断根镇灵',brief:'断老槐之根、镇其灵，还村清净。'},{num:62,title:'拦棺再起',brief:'再遇拦棺，稳尸下葬。'},{num:63,title:'稳尸下葬',brief:'以镇魂钉稳尸，顺利落葬。'},{num:65,title:'七星初成',brief:'初成七星锁魂阵，困小祟。'},{num:66,title:'锁魂问罪',brief:'锁魂审问，问出祟之来由。'},{num:67,title:'厉鬼陈情',brief:'厉鬼陈情诉冤，二狗记之。'},{num:68,title:'超度往生',brief:'诵经施食，超度往生。'},{num:69,title:'孤老遗言',brief:'守村孤老留遗言，点破旧案。'},{num:71,title:'猫鬼再袭',brief:'猫鬼再袭村，鸡血破术。'},{num:72,title:'鸡血破术',brief:'以鸡血符镜破猫鬼之术。'},{num:73,title:'画皮真容',brief:'照出画皮真容，救下苦主。'},{num:75,title:'青衣泪',brief:'青衣女鬼泣诉冤，二狗动容。'},{num:76,title:'冤债分明',brief:'查清青衣冤债，了结执念。'},{num:77,title:'红衣旧怨',brief:'红衣厉鬼旧怨未消，索命最烈。'},{num:79,title:'旱魃现世',brief:'大旱现旱魃，赤地千里。'},{num:80,title:'掘坟焚魃',brief:'掘坟寻魃，火焚之。'},{num:81,title:'甘霖降',brief:'焚魃而甘霖降，村谢二狗。'},{num:82,title:'黄仙索封',brief:'黄大仙再拦路索封，二狗慎言。'},{num:84,title:'智破黄局',brief:'以智破黄仙缠磨之局。'},{num:85,title:'白仙施药',brief:'白仙施草药偏方，救急。'},{num:86,title:'刺猬报恩',brief:'刺猬报恩，解二狗之厄。'},{num:88,title:'常仙降怒',brief:'惊扰蛇仙遭报，常仙降怒。'},{num:89,title:'蛇仙解怨',brief:'调解蛇仙之怨，敬而远之。'},{num:91,title:'鬼市初入',brief:'初入鬼市，以魂易货。'},{num:92,title:'阴物易货',brief:'与阴物易货，淘换法器。'},{num:93,title:'当铺诡约',brief:'鬼当铺立阴契，以魂当物。'},{num:94,title:'魂当千金',brief:'魂质押千金，赎不回失魂。'},{num:96,title:'镜鬼伸手',brief:'古镜鬼夜半伸手夺魂。'},{num:97,title:'红布封镜',brief:'红布蒙镜、符钉封之。'},{num:98,title:'笔仙落字',brief:'笔仙落字问灵，召游魂。'},{num:100,title:'请灵中邪',brief:'少年请灵中邪，收魂送祟。'},{num:101,title:'收魂送祟',brief:'收其魂、送其祟，劝止妄请。'},{num:102,title:'杨晴初遇',brief:'二狗初遇杨晴，暗生缘分。'},{num:104,title:'苦主缠身',brief:'杨晴屡遭邪祟缠身。'},{num:105,title:'二狗相救',brief:'二狗出手相救，结下生死。'},{num:106,title:'冥契暗结',brief:'杨晴被暗结冥婚阴契。'},{num:107,title:'阴亲逼婚',brief:'阴亲逼婚，杨晴陷厄。'},{num:108,title:'破契救晴',brief:'二狗破阴契，救出杨晴。'},{num:109,title:'情根深种',brief:'患难情根深种，二人相系。'},{num:111,title:'产厄惊魂',brief:'邻妇产厄婴魂不散，惊魂。'},{num:112,title:'婴魂不散',brief:'婴魂缠身不散，急须收魂。'},{num:113,title:'收魂安胎',brief:'收魂安胎，祈碧霞元君。'},{num:114,title:'谢土还愿',brief:'谢土还愿，安一方妇婴。'},{num:116,title:'守庙孤老',brief:'守庙孤老报信村中异动。'},{num:117,title:'异动报信',brief:'循孤老报信，查异动。'},{num:118,title:'旧案重审',brief:'重审一桩旧年冤案。'},{num:119,title:'沉冤得雪',brief:'沉冤得雪，村人感念。'},{num:121,title:'湘西再赴',brief:'再赴湘西，深入蛊寨。'},{num:122,title:'蛊毒深种',brief:'蛊毒深种，危及同伴。'},{num:123,title:'以蛊破蛊',brief:'请蛊婆以蛊破蛊。'},{num:124,title:'解蛊还魂',brief:'解蛊还魂，救回垂危。'},{num:125,title:'苗寨傩舞',brief:'观苗寨傩舞，悟巫道同源。'},{num:126,title:'巫风悟道',brief:'于巫风之中悟阴阳。'},{num:127,title:'狐仙来访',brief:'胡三太爷遣狐仙来访。'},{num:129,title:'报恩迷案',brief:'狐孙报恩，助破迷案。'},{num:130,title:'胡孙助阵',brief:'狐孙助阵，破一桩疑案。'},{num:131,title:'太岁出土',brief:'迁坟太岁出土，灾祸连连。'},{num:132,title:'动土招灾',brief:'太岁头上动土招灾。'},{num:133,title:'安镇化解',brief:'安镇化解，重定穴眼。'},{num:134,title:'重定穴眼',brief:'重定穴眼，避冲煞。'},{num:136,title:'七星大成',brief:'七星锁魂阵大成。'},{num:137,title:'锁魂审妖',brief:'锁魂审妖，问清冤由。'},{num:138,title:'圆光显像',brief:'圆光术显像，寻失踪人。'},{num:139,title:'清水寻人',brief:'清水显像，寻得失踪孩童。'},{num:141,title:'喊魂归童',brief:'沿路喊魂，引童归。'},{num:142,title:'衣兜引魂',brief:'衣兜引魂，救失魂童。'},{num:143,title:'还阴债簿',brief:'查受生簿，知欠阴债。'},{num:144,title:'焚忏补运',brief:'焚经忏还阴债，补运解厄。'},{num:146,title:'过阴曹',brief:'为苦主过阴曹申冤。'},{num:147,title:'森罗陈情',brief:'入森罗殿向判官陈情。'},{num:148,title:'判官阅卷',brief:'判官阅卷，查生死簿。'},{num:149,title:'改判续命',brief:'改判为苦主续命。'},{num:150,title:'阎罗震怒',brief:'触怒阎罗，险遭扣留。'},{num:152,title:'牛马周旋',brief:'与牛头马面周旋夺魂。'},{num:153,title:'夺魂救命',brief:'从阴差手中夺回将死之人。'},{num:154,title:'孟婆桥头',brief:'桥畔求孟婆缓汤。'},{num:155,title:'缓汤留忆',brief:'求缓汤留一缕记忆申冤。'},{num:157,title:'龙虎问道',brief:'上龙虎山问道于正一。'},{num:158,title:'天师赐法',brief:'张天师一脉赐雷法。'},{num:159,title:'正一雷符',brief:'习正一雷符，镇大祟。'},{num:160,title:'清风同途',brief:'清风道长结伴同行。'},{num:161,title:'清微雷法',brief:'行清微雷法斩妖。'},{num:163,title:'五雷号令',brief:'请五雷号令令牌。'},{num:164,title:'拍召神将',brief:'拍案发令，召雷部神将。'},{num:165,title:'打醮安村',brief:'设坛打醮，安一方村。'},{num:166,title:'设坛禳灾',brief:'设坛禳灾，礼神谢天。'},{num:167,title:'乱葬安魂',brief:'乱葬岗收魂安野鬼。'},{num:168,title:'孤坟超度',brief:'超度孤坟，免化厉。'},{num:169,title:'古墓迁灵',brief:'迁古墓，重新镇灵。'},{num:171,title:'起尸重镇',brief:'迁墓起尸，重新镇压。'},{num:172,title:'祠堂正运',brief:'正祠堂族运，清祖债。'},{num:173,title:'祖债清算',brief:'清算祖先冤债。'},{num:174,title:'老槐再断',brief:'再断老槐聚阴之根。'},{num:175,title:'白雾初临',brief:'终年白雾初临山村。'},{num:176,title:'迷雾怪俗',brief:'白雾中怪俗盘根。'},{num:177,title:'水鬼索替',brief:'水鬼索替身，二狗超度。'},{num:178,title:'超度断煞',brief:'超度断水煞，化怨气。'},{num:179,title:'鬼戏台下',brief:'戏台之下镇不愿散的魂。'},{num:181,title:'镇魂止戏',brief:'台下安魂，止夜半开戏。'},{num:182,title:'阴婚喜堂',brief:'又遇阴婚喜堂阴契。'},{num:183,title:'破契双安',brief:'破契安双方之魂。'},{num:184,title:'河神祭煞',brief:'河神庙祭煞安流。'}]};
+
+// ========== 渲染引擎 ==========
+(function(){
+  let h='';
+  [{num:data.characters.length,label:'人物收录'},{num:data.weapons.length,label:'法器谱录'},
+   {num:data.skills.length,label:'道术招式'},{num:data.scenes.length,label:'秘境场景'}].forEach(s=>{
+    h+=`<div class="hero-stat"><div class="hero-stat-num">${s.num}</div><div class="hero-stat-label">${s.label}</div></div>`;
+  });
+  document.getElementById('heroStats').innerHTML=h;
+})();
+
+document.getElementById('timelineWrap').innerHTML=data.chapters.slice().sort((a,b)=>a.num-b.num).map(c=>
+  `<div class="timeline-item"><div class="timeline-num">第 ${String(c.num).padStart(3,'0')} 回</div><div class="timeline-content"><div class="timeline-title">${c.title}</div><div class="timeline-brief">${c.brief}</div></div></div>`
+).join('');
+
+function renderCards(gid,items){
+  document.getElementById(gid).innerHTML=items.map(i=>`
+    <div class="card" onclick="openDetail('${i._cat}','${i.id}')">
+      <div class="card-header"><div class="card-emoji">${i.emoji}</div><div class="card-title-area"><div class="card-name">${i.name}</div>${i.aka?`<div class="card-aka">${i.aka}</div>`:''}</div></div>
+      ${i.desc?`<div class="card-desc">${i.desc.substring(0,72)}…</div>`:''}
+      ${i.tags?`<div class="card-tags">${i.tags.slice(0,4).map(t=>`<span class="card-tag">${t}</span>`).join('')}</div>`:''}
+    </div>`).join('');
+}
+
+// 人物
+(function(){
+  const types=['阴阳先生','阴司鬼神','山野邪祟','凡间苦主'];
+  document.getElementById('charTabs').innerHTML=`<button class="tab active" onclick="filterChars('全部',this)">全部<span class="tab-count">${data.characters.length}</span></button>`+
+    types.map(t=>`<button class="tab" onclick="filterChars('${t}',this)">${t}<span class="tab-count">${data.characters.filter(c=>c.type===t).length}</span></button>`).join('');
+  data.characters.forEach(c=>c._cat='character');
+  renderCards('charGrid',data.characters);
+})();
+window.filterChars=function(type,btn){
+  document.querySelectorAll('#charTabs .tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards('charGrid',type==='全部'?data.characters:data.characters.filter(c=>c.type===type));
+};
+
+// 法器
+(function(){
+  const types=[...new Set(data.weapons.map(w=>w.type))];
+  document.getElementById('weaponTabs').innerHTML=`<button class="tab active" onclick="filterWeapons('全部',this)">全部<span class="tab-count">${data.weapons.length}</span></button>`+
+    types.map(t=>`<button class="tab" onclick="filterWeapons('${t}',this)">${t}<span class="tab-count">${data.weapons.filter(w=>w.type===t).length}</span></button>`).join('');
+  data.weapons.forEach(w=>w._cat='weapon');
+  renderCards('weaponGrid',data.weapons);
+})();
+window.filterWeapons=function(type,btn){
+  document.querySelectorAll('#weaponTabs .tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards('weaponGrid',type==='全部'?data.weapons:data.weapons.filter(w=>w.type===type));
+};
+
+// 道术
+(function(){
+  const types=[...new Set(data.skills.map(s=>s.type))];
+  document.getElementById('skillTabs').innerHTML=`<button class="tab active" onclick="filterSkills('全部',this)">全部<span class="tab-count">${data.skills.length}</span></button>`+
+    types.map(t=>`<button class="tab" onclick="filterSkills('${t}',this)">${t}<span class="tab-count">${data.skills.filter(s=>s.type===t).length}</span></button>`).join('');
+  data.skills.forEach(s=>s._cat='skill');
+  renderCards('skillGrid',data.skills);
+})();
+window.filterSkills=function(type,btn){
+  document.querySelectorAll('#skillTabs .tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards('skillGrid',type==='全部'?data.skills:data.skills.filter(s=>s.type===type));
+};
+
+// 场景
+(function(){ data.scenes.forEach(s=>s._cat='scene'); renderCards('sceneGrid',data.scenes); })();
+
+// 详情弹窗
+window.openDetail=function(cat,id){
+  const map={character:data.characters,weapon:data.weapons,skill:data.skills,scene:data.scenes};
+  const item=(map[cat]||[]).find(i=>i.id===id); if(!item)return;
+  let attrsHTML=''; if(item.attrs) for(const[k,v] of Object.entries(item.attrs)) attrsHTML+=`<div class="modal-attr-item"><div class="modal-attr-val">${v}</div><div class="modal-attr-label">${k}</div></div>`;
+  let sections=''; if(item.desc)sections+=`<div class="modal-section"><div class="modal-section-title">录异</div><div class="modal-section-text">${item.desc}</div></div>`;
+  if(item.tags) sections+=`<div class="modal-section"><div class="modal-section-title">标签</div><div style="display:flex;gap:6px;flex-wrap:wrap">${item.tags.map(t=>`<span class="card-tag">${t}</span>`).join('')}</div></div>`;
+  document.getElementById('modalContent').innerHTML=`<button class="modal-close" onclick="closeModal()">✕</button><div class="modal-emoji">${item.emoji}</div><div class="modal-name">${item.name}</div>${item.aka?`<div class="modal-aka">${item.aka}</div>`:''}${attrsHTML?`<div class="modal-attr">${attrsHTML}</div>`:''}${sections}`;
+  document.getElementById('modalOverlay').classList.add('show');document.body.style.overflow='hidden';
+};
+window.closeModal=function(){document.getElementById('modalOverlay').classList.remove('show');document.body.style.overflow='';};
+document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// 搜索
+const si=document.getElementById('searchInput'),sr=document.getElementById('searchResults');
+let st;
+si.addEventListener('input',function(){
+  clearTimeout(st);
+  const q=this.value.trim();
+  if(!q){sr.classList.remove('show');return}
+  st=setTimeout(()=>{
+    const all=[];
+    data.characters.forEach(c=>all.push({...c,catName:'人物'}));
+    data.weapons.forEach(w=>all.push({...w,catName:'法器'}));
+    data.skills.forEach(s=>all.push({...s,catName:'道术'}));
+    data.scenes.forEach(s=>all.push({...s,catName:'场景'}));
+    const r=all.filter(i=>{const str=`${i.name}${i.aka||''}${i.desc||''}${(i.tags||[]).join(' ')}${i.type||''}`;return str.includes(q);}).slice(0,10);
+    sr.innerHTML=r.length?r.map(i=>`<div class="search-item" onclick="openDetail('${i._cat}','${i.id}');sr.classList.remove('show');si.value=''"><div class="search-item-emoji">${i.emoji}</div><div class="search-item-info"><div class="search-item-name">${i.name}</div><div class="search-item-tag">${(i.aka||i.desc||'').substring(0,30)}</div></div><div class="search-item-type">${i.catName}</div></div>`).join(''):'<div style="padding:16px;text-align:center;color:var(--paper-dim)">无匹配内容</div>';
+    sr.classList.add('show');
+  },200);
+});
+document.addEventListener('click',e=>{if(!document.getElementById('searchWrap').contains(e.target))sr.classList.remove('show');});
+
+// 导航
+document.getElementById('navLinks').addEventListener('click',function(e){
+  const btn=e.target.closest('.nav-link'); if(!btn)return;
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  btn.classList.add('active');
+  const t=document.getElementById(btn.dataset.scroll);
+  if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+// 回到顶部
+const bt=document.getElementById('backTop');
+window.addEventListener('scroll',()=>bt.classList.toggle('visible',window.scrollY>500));
+bt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+// Ctrl+K 聚焦搜索
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();si.focus();}});
+</script>
+</body>
 </html>
